@@ -2,6 +2,33 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-11-29
+
+### chat_assistant — AI chat assistant that answers from your own ERPNext data
+
+- **What:** A chat assistant for Frappe / ERPNext sites. It answers from the site's own data — every doctype that holds records, every field the user may read, with the user's permissions applied — and needs no other custom app. Pick the provider in AI Settings (Anthropic, or any OpenAI-compatible API such as Gemini), set the API base, key and model (a comma list tries the next model when one is busy). Optional per-user daily question cap, optional pages where the chat button stays hidden. Every question is logged in an AI Question doctype (System Manager). MIT licensed.
+- **Why it helps:** This is the "ask your ERP anything" feature clients keep requesting, and it respects Frappe permissions instead of leaking data to a generic chatbot. A ready-made offer for any client who wants AI on top of their existing ERPNext — no data export, no separate app to maintain.
+- **GitHub:** https://github.com/pritheeS/chat_assistant
+- **Install:** `bench get-app https://github.com/pritheeS/chat_assistant.git` then `bench --site <site> install-app chat_assistant`
+- **Source:** https://github.com/pritheeS/chat_assistant
+
+### a2frappe — MCP Apps + A2UI engine: AI agents that render live ERPNext screens
+
+- **What:** A pure-Frappe Streamable HTTP MCP Apps and Hybrid A2UI 1.0 engine for Frappe / ERPNext v16+. Any MCP Apps-compatible AI host (Antigravity, Claude Desktop, or a custom A2UI client) connects straight to your Frappe site over Streamable HTTP and renders live, schema-validated ERPNext components inside sandboxed MCP App iframes or inside Frappe Desk itself — with permissions enforced, no external Node sidecar, and no core patches (Frappe Cloud compatible). MIT licensed.
+- **Why it helps:** This is the infrastructure for offering "AI agent that actually works inside your ERP" — instead of a chatbot that only talks, the agent can show and operate real ERPNext screens. Very early, but the architecture (no core patches, permission-enforced) is exactly right. Worth a test install to understand where agentic ERP is heading, and a strong talking point with clients asking about AI.
+- **GitHub:** https://github.com/ludobouan/a2frappe
+- **Install:** `bench get-app https://github.com/ludobouan/a2frappe.git` then `bench --site <site> install-app a2frappe`
+- **Source:** https://github.com/ludobouan/a2frappe
+
+### clover-payment — Clover card payments for ERPNext POS (test version)
+
+- **What:** Routes ERPNext standard POS card payments to Clover terminals (Canada, REST Pay Display via Clover Cloud). A separate Frappe app that depends only on `frappe` and `erpnext` — no ERPNext core files are edited. MIT licensed, with privacy policy and terms in the repo.
+- **Why it helps:** Card payments at the counter are the missing piece of ERPNext POS for retail clients, and Clover is a major terminal brand in North America — for a client already on Clover, this closes the loop between the POS screen and the card terminal.
+- **Note:** Status is **v0.2.0-test, TEST SITE ONLY** — the author says it is not installed on production. Watch it and test it, but do not sell it to a client until it leaves test status.
+- **GitHub:** https://github.com/LeoKogan/clover-payment
+- **Install:** `bench get-app https://github.com/LeoKogan/clover-payment.git` then `bench --site <site> install-app clover_payment` — test site only for now
+- **Source:** https://github.com/LeoKogan/clover-payment
+
 ## 2026-11-28
 
 ### mypos — POS for coffee shop chains on Frappe/ERPNext v16
