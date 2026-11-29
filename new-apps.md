@@ -4,6 +4,50 @@ Every new app found during daily research, in one place. Only apps that can actu
 
 ## 2026-11-29
 
+### school_erp — CBSE/PSEB school ERP for Indian K-12
+
+- **What:** A Frappe app for Indian K-12 schools: CBSE & PSEB compliance, regulatory identifiers (PEN, APAAR, UDISE+), academic evaluation workflows, fee-head accounting, attendance tools, and role-based school management. MIT licensed.
+- **Why it helps:** Schools are a steady ERPNext vertical, and regulatory IDs are the compliance detail schools ask about first. A ready starting point instead of building school workflows from scratch.
+- **GitHub:** https://github.com/nyxxxtech-ai/school_erp
+- **Install:** `bench get-app https://github.com/nyxxxtech-ai/school_erp.git` then `bench --site <site> install-app school_erp`
+- **Source:** https://github.com/nyxxxtech-ai/school_erp
+
+### lease-desk — commercial lease management on ERPNext (Chinese PDF notices, QQ/WeChat)
+
+- **What:** Self-hosted commercial lease management on ERPNext: review rent, service charges and concessions per payment period, then generate a Chinese PDF payment notice locally. With AstrBot configured, authorised users retrieve the archived PDF in QQ or WeChat. Lease terms can be extracted with a local model (Qwen via Ollama) or an online AI service; billing and PDF generation work without AI. v0.4.17.1, MIT licensed.
+- **Why it helps:** Property and mall management is a real ERPNext niche, and rent billing + payment notices is the core workflow — this does it inside ERPNext instead of spreadsheets. China-focused, so it fits Chinese-facing property clients.
+- **Note:** Install via the repo README installer (Docker-based deployment); the Frappe app inside the repo is `mall_ops`.
+- **GitHub:** https://github.com/ominilin-cmyk/lease-desk
+- **Install:** follow the installer in the repo README; the Frappe app is `mall_ops`
+- **Source:** https://github.com/ominilin-cmyk/lease-desk
+
+### becda_erpnext — AI account + cost center suggestions on Purchase Invoice lines
+
+- **What:** Suggests the expense account and cost center of each Purchase Invoice line, learning from the invoices your accountants submit. Sure → auto-fills; unsure → suggestion only; never blocks saving/submitting. On submit it learns from what the accountant chose; on cancel it undoes exactly what that invoice taught. MIT licensed.
+- **Why it helps:** Wrong expense accounts on purchase invoices are the most common bookkeeping error in client sites. This turns every submitted invoice into training data, so coding gets better the more the client uses it.
+- **Note:** Needs a Becda portal account (tenant ID + API key). README says ERPNext v15.
+- **GitHub:** https://github.com/becda/becda_erpnext
+- **Install:** `bench get-app https://github.com/becda/becda_erpnext.git` then `bench --site <site> install-app becda_erpnext`
+- **Source:** https://github.com/becda/becda_erpnext
+
+### beep-etims-erpnext — Kenya KRA eTIMS invoice signing + SMS for ERPNext 15
+
+- **What:** Every submitted Sales Invoice is signed by Kenya Revenue Authority eTIMS through the Beep eTIMS API; returns become eTIMS credit notes; the KRA invoice number, receipt numbers, signature and QR code print on the invoice. A queue with retries means ERPNext never waits for Beep or KRA. Also Beep SMS to customers on invoice submit/pay. GPL-3.0.
+- **Why it helps:** eTIMS is mandatory in Kenya — any Kenyan client selling on ERPNext needs exactly this. A direct door-opener for East Africa work.
+- **Note:** Needs a Beep eTIMS account/API.
+- **GitHub:** https://github.com/beepafricatech/beep-etims-erpnext
+- **Install:** `bench get-app https://github.com/beepafricatech/beep-etims-erpnext.git` then `bench --site <site> install-app beep_etims`
+- **Source:** https://github.com/beepafricatech/beep-etims-erpnext
+
+### SUMU E-Invoicing — Oman Fawtara e-invoices from ERPNext over Peppol
+
+- **What:** Sends Oman Fawtara e-invoices from ERPNext over Peppol, through SUMU. On submit, the Sales Invoice goes to SUMU, which builds the Oman PINT invoice, delivers it to the buyer over Peppol and reports it to the Oman Tax Authority; ERPNext shows the Fawtara status on the invoice with SUMU's PDF, invoice XML and Tax Data Document attached. Pre-send checks, duplicate protection, automatic retries, signed webhooks. Works with ERPNext v15 and v16. MIT licensed, with CI and tests.
+- **Why it helps:** Oman e-invoicing is now live for B2B — Gulf clients need this to stay compliant, and Peppol delivery plus the tax-authority report in one app is the whole job.
+- **Note:** Needs a SUMU account and API key (joinsumu.com). Also on the Frappe Cloud Marketplace.
+- **GitHub:** https://github.com/Shihar-sumu/ErpNext_plugin
+- **Install:** `bench get-app https://github.com/Shihar-sumu/ErpNext_plugin --branch version-16` (or `version-15`) then `bench --site <site> install-app erpnext_sumu_einvoice`
+- **Source:** https://github.com/Shihar-sumu/ErpNext_plugin
+
 ### chat_assistant — AI chat assistant that answers from your own ERPNext data
 
 - **What:** A chat assistant for Frappe / ERPNext sites. It answers from the site's own data — every doctype that holds records, every field the user may read, with the user's permissions applied — and needs no other custom app. Pick the provider in AI Settings (Anthropic, or any OpenAI-compatible API such as Gemini), set the API base, key and model (a comma list tries the next model when one is busy). Optional per-user daily question cap, optional pages where the chat button stays hidden. Every question is logged in an AI Question doctype (System Manager). MIT licensed.
