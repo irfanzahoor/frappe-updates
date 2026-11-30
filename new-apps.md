@@ -2,6 +2,34 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-11-30
+
+### automatisierungsbote — rules-based bookkeeping automation for ERPNext 16 (bank + PayPal)
+
+- **What:** Automates business transactions in ERPNext by rules. Every decision passes fixed checks, lands in a review queue when it is not certain, and is recorded in a decision log. The first pack books from bank and PayPal data: transfers between own accounts, payment of an open invoice, fees, and payments to authorities and payroll against posted liabilities. A Frappe app for Frappe 16 and ERPNext 16. AGPL-3.0 licensed.
+- **Why it helps:** Bank reconciliation and booking bank/PayPal transactions is the most repetitive bookkeeping work on every client site — a rules engine with a human review queue is exactly the automation clients ask for, and the decision log makes it auditable instead of a black box.
+- **Note:** The README is explicit — **under construction, not ready for production; test sites only, do not install on a site with real data.** Watch it, test it, don't sell it yet.
+- **GitHub:** https://github.com/encircle360-oss/automatisierungsbote
+- **Install:** `bench get-app https://github.com/encircle360-oss/automatisierungsbote.git` then `bench --site <site> install-app automatisierungsbote`
+- **Source:** https://github.com/encircle360-oss/automatisierungsbote
+
+### frappe_swagger_ui — interactive Swagger UI for your Frappe site's APIs
+
+- **What:** A Frappe app that scans your site's whitelisted API methods and serves interactive Swagger UI documentation for them — try endpoints, see request/response shapes, and share API docs with anyone integrating against the site. Works on Frappe v15 and v16. MIT licensed.
+- **Why it helps:** Every integration project starts with "what APIs does the site expose?" — this answers it with a live, browsable page instead of a hand-written document that goes stale. Useful on every client project that has a mobile app, a website, or a third-party integration.
+- **GitHub:** https://github.com/jaihindkushwah/frappe_swagger_ui
+- **Install:** `bench get-app https://github.com/jaihindkushwah/frappe_swagger_ui.git` then `bench --site <site> install-app frappe_swagger_ui`
+- **Source:** https://github.com/jaihindkushwah/frappe_swagger_ui
+
+### erpnext_sci (mx51_sci) — Australian EFTPOS terminal integration for ERPNext POS
+
+- **What:** Connects ERPNext POS with Australian EFTPOS terminals powered by mx51 (e.g. CommBank Smart Sync, Westpac Presto). MIT licensed.
+- **Why it helps:** Card-terminal integration is the missing piece in most ERPNext POS rollouts — this one covers the Australian terminal market directly, so it is a ready answer for any Australian retail or hospitality client.
+- **Note:** Australia-only (mx51 terminals). Install from the `develop` branch per the README.
+- **GitHub:** https://github.com/shodgson/erpnext_sci
+- **Install:** `bench get-app https://github.com/shodgson/erpnext_sci.git --branch develop` then `bench --site <site> install-app mx51_sci`
+- **Source:** https://github.com/shodgson/erpnext_sci
+
 ## 2026-11-29
 
 ### school_erp — CBSE/PSEB school ERP for Indian K-12
