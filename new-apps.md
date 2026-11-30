@@ -30,6 +30,15 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/shodgson/erpnext_sci.git --branch develop` then `bench --site <site> install-app mx51_sci`
 - **Source:** https://github.com/shodgson/erpnext_sci
 
+### payment_recovery — customer payment recovery management for ERPNext v16
+
+- **What:** Manages recovery of overdue customer payments: payment commitments, follow-ups, recovery accounts and payment allocations. DocTypes: Customer Payment Commitment, Customer Recovery Account, Payment Recovery Follow Up, Payment Recovery Settings, Recovery Payment Allocation. MIT licensed, for ERPNext v16.
+- **Why it helps:** Chasing overdue payments is a daily job on every accounts-heavy client site — commitments plus a follow-up trail inside ERPNext beats spreadsheets and memory. A small, sellable add-on for any client with receivables trouble.
+- **Note:** The README is minimal — install instructions only, no feature walkthrough or screenshots. Test the commitment/follow-up flow on a dev bench before proposing it to a client.
+- **GitHub:** https://github.com/defendicon/payment_recovery
+- **Install:** `bench get-app https://github.com/defendicon/payment_recovery.git --branch main` then `bench --site <site> install-app payment_recovery`
+- **Source:** https://github.com/defendicon/payment_recovery
+
 ## 2026-11-29
 
 ### school_erp — CBSE/PSEB school ERP for Indian K-12
