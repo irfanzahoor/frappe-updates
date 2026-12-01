@@ -2,6 +2,26 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-01
+
+### erpnext-ai-assistant (Desk Dictation) — voice dictation + AI assistant inside ERPNext Desk
+
+- **What:** A Frappe app that adds voice dictation to ERPNext Desk — in the app it is called **AI Assistant**. Record or type, review, then Send. An optional assistant works out the task and prepares leads and quotes. Nothing is created until you Confirm; quotations stay drafts. Small changes to existing records are saved by the server as the signed-in user, listed, and can be undone. Speech runs on local Whisper large-v3 (3.1 GB download on first start, GPU when available) or an external STT service. The AI runner works through the Claude CLI (or Codex CLI) under your own login. GPL-3.0 licensed.
+- **Why it helps:** Hands-free data entry is the feature sales and ops staff actually feel — dictate a note after a client visit and get a draft lead or quotation to confirm, instead of typing it all in Desk. The draft-first design means it cannot silently create wrong documents. A strong demo for any sales-heavy client.
+- **Note:** Still in active development; the README says to use made-up data unless the deploy setup has run — test on a dev bench first. Needs a Whisper model download or an STT service, plus a Claude/Codex CLI login for the AI runner.
+- **GitHub:** https://github.com/BrasidasVI/erpnext-ai-assistant
+- **Install:** `bench get-app https://github.com/BrasidasVI/erpnext-ai-assistant.git` then `bench --site <site> install-app desk_dictation`
+- **Source:** https://github.com/BrasidasVI/erpnext-ai-assistant
+
+### fizmoh-theme — modern ERPNext v16 theme for Frappe Desk
+
+- **What:** A clean blue ERPNext theme for Frappe / ERPNext v16: a new home dashboard with side menu, welcome banner with the user's photo, permission-aware shortcut buttons, coloured figure cards and a tidy app grid; redesigned login page; styled forms, lists, workspaces, reports, dialogs and POS; styling for the Frappe HR, CRM and Helpdesk apps; and a new sign-in screen, colours, icons and splash screens for the Frappe HR mobile app (PWA). Arabic-friendly typography (IBM Plex Sans Arabic) with Plus Jakarta Sans headings. A normal Frappe app — no core files are changed, and it can be removed at any time. MIT licensed.
+- **Why it helps:** First impressions win implementations — a modern home dashboard and login page make ERPNext look like a 2026 product in the very first demo, without touching core code. Also a cheap "Desk refresh" offer for existing clients who find the default Desk dated. Removable any time, so the risk is low.
+- **Note:** ERPNext v16 only — older versions are not supported. Take a backup first, as the README says.
+- **GitHub:** https://github.com/uiuxnick/fizmoh-theme
+- **Install:** `bench get-app https://github.com/uiuxnick/fizmoh-theme.git` then `bench --site <site> install-app fizmoh_theme` then `bench build --app fizmoh_theme`
+- **Source:** https://github.com/uiuxnick/fizmoh-theme
+
 ## 2026-11-30
 
 ### automatisierungsbote — rules-based bookkeeping automation for ERPNext 16 (bank + PayPal)

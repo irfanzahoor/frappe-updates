@@ -29,6 +29,7 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-01](updates/2026-12-01.md) — No new releases; two new apps: erpnext-ai-assistant voice dictation + AI assistant for Desk, fizmoh-theme modern ERPNext v16 theme; forum: 50% back-office automation discussion
 - [2026-11-30](updates/2026-11-30.md) — Weekly changes 23–29 Nov: Record Payment on invoices, Plant Floor Work Orders without a BOM, CRM WhatsApp Flows, print/PDF fixes in the pipeline for December; new apps: automatisierungsbote bank/PayPal auto-booking (test-only), frappe_swagger_ui API docs, mx51 Australian EFTPOS
 - [2026-11-29](updates/2026-11-29.md) — No new releases; v16.61.0 print-to-PDF bug still unfixed; new apps: chat_assistant AI chat on your own ERPNext data, a2frappe MCP/A2UI agentic engine, clover-payment Clover card payments for POS (test-only)
 - [2026-11-28](updates/2026-11-28.md) — No new releases; v16.61.0 print-to-PDF bug, India E-Way Bill changes from 1 Jan 2027, CVE-2026-134426 note; new apps: mypos coffee-chain POS, QuickBooks-to-ERPNext migration + AI agents, servepos restaurant POS, ZKTeco attendance gateway
