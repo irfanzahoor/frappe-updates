@@ -286,3 +286,11 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Why it helps:** POS, restaurants, hotels (PMS), sales AI, and country localisations — check the ones matching your clients’ industries.
 - **Marketplace:** https://cloud.frappe.io/marketplace
 - **Source:** https://frappe.io/times/october-2026
+
+### ERPNext Sri Lanka — Sri Lanka localisation (EPF/ETF/APIT, VAT, bank exports)
+- **What:** Sri Lanka localisation for ERPNext + HRMS: EPF, ETF and APIT statutory payroll, EPF C-Form / ETF Return / APIT Schedule reports, VAT settings and returns with Sri Lanka tax-invoice print formats, SLIPS and local bank payment exports (COMBANK, SAMPATH, HNB, BOC).
+- **Why it helps:** Statutory payroll and bank exports are the hard requirements that win a localisation deal — a complete free package instead of custom-building EPF/ETF/APIT each time.
+- **Status:** Free, MIT, created 1 Dec 2026, 0 stars — test on a dev bench with a sample payroll before proposing. A different app from the October 2026 Marketplace "ERPNext Sri Lankan Localisation".
+- **GitHub:** https://github.com/sivathees/erpnext_sri_lanka
+- **Install:** `bench get-app https://github.com/sivathees/erpnext_sri_lanka.git`
+- **Source:** https://github.com/sivathees/erpnext_sri_lanka
