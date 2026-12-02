@@ -2,6 +2,44 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-02
+
+### frappe_voice_ai — conversational payment reminders: AI voice agents that phone customers about overdue invoices
+
+- **What:** Build a voice agent in ERPNext (ElevenLabs or Bolna) and let it phone customers about overdue Sales Invoices via a Plivo SIP trunk. The agent verifies the caller, looks up the invoice, and extracts the outcome plus any promised payment date. ERPNext stores each reminder, the extracted result, a transcript and a private audio attachment, and creates an invoice-linked ToDo when finance needs to follow up. Voice Reminder Rules schedule calls by days after due date, minimum outstanding and calling window.
+- **Why it helps:** Chasing overdue invoices by phone is the most awkward, most skipped collections work on every accounts-heavy site — this automates the call itself while keeping the result, transcript and follow-up inside ERPNext. A ready-made "AI collections" service to offer clients with receivables trouble.
+- **Note:** No licence stated. Needs an ElevenLabs API key and a Plivo number (paid telephony); Bolna trial accounts can only call verified numbers. Install is non-standard (pip install + apps.txt edit). Test on a dev bench with a test invoice first.
+- **GitHub:** https://github.com/Sandeepambala/frappe_voice_ai
+- **Install:** `bench get-app https://github.com/Sandeepambala/frappe_voice_ai.git`, then `env/bin/python -m pip install -e apps/frappe_voice_ai`, add `frappe_voice_ai` to `sites/apps.txt`, then `bench --site <site> install-app frappe_voice_ai` and `bench build --app frappe_voice_ai`
+- **Source:** https://github.com/Sandeepambala/frappe_voice_ai
+
+### erp_enhancements — Arabic base for Frappe / ERPNext v16: local font, Arabic wording, RTL and Desk fixes
+
+- **What:** Improvements for Frappe and ERPNext v16 for any business that works in Arabic: the Almarai font served by the app itself (works offline), Arabic wording of core strings (Frappe, ERPNext, HRMS, Insights), an RTL fix for chart pages, narrow-screen header fixes, a Stock Entry Difference Account column, and accounting sidebar ordering. MIT licensed. No core edits, no monkey patches.
+- **Why it helps:** Arabic-speaking clients (Gulf / Middle East) get a properly localised Desk out of the box — a real differentiator for NexTash's remote work in the region, and a cheap add-on for any Arabic demo.
+- **Note:** Frappe v16 and ERPNext v16 only.
+- **GitHub:** https://github.com/ahmadibrahimdev47/erp_enhancements
+- **Install:** `bench get-app https://github.com/ahmadibrahimdev47/erp_enhancements.git` then `bench --site <site> install-app erp_enhancements` then `bench --site <site> migrate`
+- **Source:** https://github.com/ahmadibrahimdev47/erp_enhancements
+
+### frappe-flow-batch — run Frappe Flow agents on documents selected from Desk forms and lists
+
+- **What:** Run Frappe Flow agents on documents you select in Desk — up to 25 rows in a List, Actions → Process with Flow, with live per-document progress under Flow → Batches. Apache-2.0 licensed. Requires Frappe v16.60.2+ with native Flow and a configured Flow agent.
+- **Why it helps:** Flow on its own runs one document at a time — this turns it into batch processing, e.g. run a review agent over 25 draft invoices in one go. It pairs directly with the automation-flows builder in Framework v16.62.0.
+- **Note:** Install from the `feat/run-selected-trigger` branch until PR #2 is merged. No filter-wide mode or resumable batches yet. Use a read-only or proposal-only agent if writes are not intended. Test on a test site first.
+- **GitHub:** https://github.com/aXeTech-NL/frappe-flow-batch
+- **Install:** `bench get-app --branch feat/run-selected-trigger https://github.com/aXeTech-NL/frappe-flow-batch.git` then `bench --site <site> install-app frappe_flow_batch`
+- **Source:** https://github.com/aXeTech-NL/frappe-flow-batch
+
+### sales_commission_management — complete sales-commission engine: plans, pools, accruals, clawbacks, GL reconciliation
+
+- **What:** Multi-tier Commission Plans, Rules and Slabs; Contributor Pools splitting commissions across sales persons, partners or teams; accrual and collection-based tracking; automatic return-adjustment clawbacks; settlements with variance tracking and GL reconciliation; a dedicated workspace with KPIs plus 15+ built-in reports. 124 test functions. MIT licensed. Announced on the forum 30 Nov 2026.
+- **Why it helps:** Commissions beyond ERPNext's native fields is a request on almost every sales-heavy implementation — this is a complete, tested package with the accounting done properly (native commissions are neutralised on submit, so nothing is double-counted).
+- **Note:** The author is working on an expanded feature branch (`feature/improvment_commission`) and asks for feedback/testing. Test the accrual/settlement flow on a dev bench before proposing.
+- **GitHub:** https://github.com/Manaa-Soft/sales_commission_management
+- **Install:** `bench get-app https://github.com/Manaa-Soft/sales_commission_management.git` then `bench --site <site> install-app sales_commission_management`
+- **Source:** https://discuss.frappe.io/t/sales-commission-management-for-erpnext/166104
+
 ## 2026-12-01
 
 ### erpnext-ai-assistant (Desk Dictation) — voice dictation + AI assistant inside ERPNext Desk
