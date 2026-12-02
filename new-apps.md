@@ -40,6 +40,51 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/Manaa-Soft/sales_commission_management.git` then `bench --site <site> install-app sales_commission_management`
 - **Source:** https://discuss.frappe.io/t/sales-commission-management-for-erpnext/166104
 
+### lily-productivity — ERPNext enhancement suite: universal toolbar, 10 themes, direct payment vouchers
+
+- **What:** An enhancement suite for ERPNext by Liliyan Solutions: a universal toolbar with 37 context-sensitive functions (document navigation, native actions, accounting and inventory report shortcuts, linked documents, printing/export); a Theme Manager with 10 professional presets and light/dark customisation; and a Direct Payment Voucher for cash, bank-transfer and cheque expense payments with multiple expense allocations, cost centre and project allocation, payee search, automatic native Journal Entry posting, duplicate posting protection, and native cancellation/ledger reversal. MIT licensed. Tested on Frappe/ERPNext v16.61.0.
+- **Why it helps:** Small cash/bank expenses currently need a full Journal Entry or a Payment Entry workaround — this makes them a one-screen job with the accounting still native. The toolbar is a daily time-saver for heavy Desk users.
+- **Note:** Brand-new (0 stars, 5 commits, created 2 Dec 2026). Direct Payment Voucher is company-currency only — no foreign-currency accounts, no post-dated cheques, and it does not settle supplier/customer invoices. Only v16.61.0 certified so far. Back up before installing.
+- **GitHub:** https://github.com/Nuwankcs/lily-productivity
+- **Install:** `bench get-app https://github.com/Nuwankcs/lily-productivity.git` then `bench --site <site> install-app lily` then `bench --site <site> migrate` then `bench build --app lily`
+- **Source:** https://github.com/Nuwankcs/lily-productivity
+
+### launch_check — read-only go-live readiness checks for ERPNext v16
+
+- **What:** Before a site starts posting real transactions, the Launch Readiness report shows in one place what is still wrong with the opening setup: opening balances that do not net to zero, a missing fiscal year covering the go-live date, missing company defaults, stock without a valuation rate, negative stock, duplicate customers/suppliers by tax ID, items whose UOM lacks a conversion factor, and test documents left in draft. Each check is Pass, Warning or Blocker with a count, an amount and a hint. Read-only — it changes nothing. MIT licensed.
+- **Why it helps:** Every go-live has the same last-mile checklist, usually in a spreadsheet or someone's head — this turns it into a report you run on the client site the day before go-live. Because it is read-only, there is no risk in running it on a live site.
+- **Note:** Brand-new (0 stars, 2 commits, created 2 Dec 2026). Tested only on a small demo company with the standard Indian chart of accounts — try it on a copy of client data first. Reports do not apply per-user company permissions, so control access with roles.
+- **GitHub:** https://github.com/s1dharthpv/launch_check
+- **Install:** `bench get-app https://github.com/s1dharthpv/launch_check --branch develop` then `bench --site <site> install-app launch_check` — then open the "Launch Readiness" report from the search bar
+- **Source:** https://github.com/s1dharthpv/launch_check
+
+### alad-frappe — Alad payment gateway for Ethiopia: Telebirr, CBE and Ethiopian bank payments
+
+- **What:** Adds Alad (alad.et) as a payment gateway to Frappe/ERPNext v15 and v16, so customers can pay Payment Requests, sales orders and invoices with Telebirr, CBE and other Ethiopian banks and wallets. Alad confirms each payment with the bank or wallet before ERPNext records it; the webhook payload is never trusted — the app re-fetches the checkout session from the Alad API. Only ETB is supported. MIT licensed, with tests and CI on v15 and v16. Requires the Payments app; ERPNext is optional.
+- **Why it helps:** Ethiopia is a real ERPNext market with its own payment rails — a ready-made Telebirr/CBE gateway is the missing piece for any Ethiopian client that takes online payments, instead of a custom integration per client.
+- **Note:** Brand-new (0 stars, 1 commit, created 2 Dec 2026). Needs an Alad API key from the Alad dashboard and the Payments app installed first. ETB only.
+- **GitHub:** https://github.com/aladpay/alad-frappe
+- **Install:** `bench get-app payments --branch version-16` (if not installed yet) then `bench get-app https://github.com/aladpay/alad-frappe` then `bench --site <site> install-app alad_payments` — then open Alad Settings and paste the API key
+- **Source:** https://github.com/aladpay/alad-frappe
+
+### swift_theme — theming layer for Frappe v16: twelve presets, custom colours, themed login
+
+- **What:** A theming layer for Frappe v16 that colours the whole desk — navbar, sidebar, list, report, kanban, dashboards, forms, child tables, modals and the login page — from one palette. Twelve presets (six light, six dark), each checked against a 4.5:1 contrast floor; custom colours from a primary + secondary; a themed login page in three layouts; per-user density, shape, font scale and family; a focus/reading mode, a command palette, and an optional desk home page in eight designs. MIT licensed (README; repo licence field unasserted). Frappe v16 and Python 3.10+.
+- **Why it helps:** A branded, modern-looking Desk is the cheapest first-impression upgrade on a client site — twelve ready presets plus custom brand colours, per-user choice, and no core changes.
+- **Note:** Brand-new (0 stars, 1 commit, created 2 Dec 2026). No images ship — CSS plus inline SVG only.
+- **GitHub:** https://github.com/spandit230496/swift_theme
+- **Install:** `bench get-app https://github.com/spandit230496/swift_theme.git` then `bench --site <site> install-app swift_theme` — setup steps are in the repo wiki
+- **Source:** https://github.com/spandit230496/swift_theme
+
+### festival_themes — festival decorations plus ten professional colour themes for a Frappe site
+
+- **What:** Festival decorations for a Frappe site, switched on by the Administrator only: Christmas, Halloween, Aluth Avurudu (Sinhala & Tamil New Year), Vesak, Deepavali, New Year and Ramazan — each with animations, sounds (generated in-browser, no audio files) and a date window so it switches itself on and off. It also ships ten professional colour themes (Ocean Blue, Emerald, Royal Purple, Ruby, Amber Gold, Teal Lagoon, Corporate Navy, Midnight Indigo, Sunset Coral, Graphite), each with a light and a dark look. MIT licensed, with tests.
+- **Why it helps:** The ten professional colour themes are the usable part — a quick, reversible Desk refresh for a client site. The festival decorations are seasonal fun that costs nothing to enable for a holiday demo.
+- **Note:** Brand-new (0 stars, 1 commit, created 2 Dec 2026). Decorations show for everyone once enabled; each user can hide them. Sounds play only on click and can be switched off.
+- **GitHub:** https://github.com/pasinduthambugala/Frappe-Theme-App
+- **Install:** `bench get-app https://github.com/pasinduthambugala/Frappe-Theme-App.git` then `bench --site <site> install-app festival_themes` then `bench build --app festival_themes` then `bench restart`
+- **Source:** https://github.com/pasinduthambugala/Frappe-Theme-App
+
 ## 2026-12-01
 
 ### erpnext-ai-assistant (Desk Dictation) — voice dictation + AI assistant inside ERPNext Desk
