@@ -2,6 +2,71 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-03
+
+### gohighlevel_connector — two-way GoHighLevel ↔ Frappe/ERPNext contact sync
+
+- **What:** Two-way contact synchronisation between GoHighLevel (leads, tags, owners, conversations) and Frappe/ERPNext (customers, quotes, invoices, projects). Names, email, phone and address sync both ways with a conflict policy, normalised before comparing, without either side overwriting the other's business data.
+- **Why it helps:** Agency and sales-led clients live in GoHighLevel while their money lives in ERPNext — this bridge replaces manual re-keying, and a working sync is a sellable integration service.
+- **Note:** No licence stated. Hours old, 0 stars — read the conflict policy and test on a dev bench before promising it to a client.
+- **GitHub:** https://github.com/Get-Growth-Venture/gohighlevel_connector
+- **Install:** `bench get-app https://github.com/Get-Growth-Venture/gohighlevel_connector`
+- **Source:** https://github.com/Get-Growth-Venture/gohighlevel_connector
+
+### frappe-euer — German EÜR cash-basis profit report + VAT annual return (ERPNext v16)
+
+- **What:** A Frappe/ERPNext v16 app for German sole traders using the cash-basis profit calculation (Einnahmenüberschussrechnung, EÜR). It reads the ERPNext ledger and produces the EÜR profit report, VAT annual return figures and AVEÜR. GPL-3.0, with CI.
+- **Why it helps:** German compliance is the local requirement that wins or loses a DACH deal — an EÜR app in the catalogue means a German sole-trader prospect gets an answer instead of a custom-build quote.
+- **Note:** Germany-only. Brand-new, 0 stars — verify the output against a real German tax adviser's expectations before proposing.
+- **GitHub:** https://github.com/hotfix/frappe-euer
+- **Install:** `bench get-app https://github.com/hotfix/frappe-euer`
+- **Source:** https://github.com/hotfix/frappe-euer
+
+### frappe_van_sales — van-sales backend API for ERPNext v15/v16
+
+- **What:** The backend for a Van Sales Flutter app: token-auth login returning API key/secret and the POS Profiles the user may use, a one-call bootstrap (item images, item groups, prices, stock), and order sync — so a delivery rep's van route runs off ERPNext data. Works with ERPNext v15 and v16.
+- **Why it helps:** Van sales / route distribution is a standard ask from FMCG and distribution clients, and ERPNext has no built-in van-sales flow — this is the backend half of one, ready to build on.
+- **Note:** No licence stated. Backend only — it needs the companion Flutter app to be a complete solution, so treat it as a starting point, not a finished product.
+- **GitHub:** https://github.com/hafeesk/frappe_van_sales
+- **Install:** `bench get-app https://github.com/hafeesk/frappe_van_sales`
+- **Source:** https://github.com/hafeesk/frappe_van_sales
+
+### erpnext_ui_theme — design-token theme engine for Desk
+
+- **What:** A design system and theme engine for Frappe/ERPNext Desk: a central design-token registry exposed as `--ui-*` CSS custom properties, six restrained theme presets (four light, two dark), Light/Dark/Automatic appearance, per-user preferences and site-wide admin defaults, and live preview before saving. MIT.
+- **Why it helps:** First impressions win demos — a token-based theme is a cheap, reversible way to make a demo site look like a finished product.
+- **Note:** Brand-new, 0 stars; default branch is `master`. Test on staging first — theme engines touch every Desk screen.
+- **GitHub:** https://github.com/Kunalgadgi/erpnext_ui_theme
+- **Install:** `bench get-app https://github.com/Kunalgadgi/erpnext_ui_theme`
+- **Source:** https://github.com/Kunalgadgi/erpnext_ui_theme
+
+### Shopify Integration — standalone Shopify connector, now GraphQL (announced 30 Nov)
+
+- **What:** A standalone integration connecting ERPNext with Shopify, now GraphQL-based (was REST). Webhooks register on the shop, so orders, payments, fulfilments and cancellations flow into ERPNext the moment Shopify records them — Sales Order on `orders/create`, Sales Invoice + Payment Entry on `orders/paid`, Delivery Note on fulfilment. Items and stock move the other way, with historical order import and multi-store support with store-based filters. GPL-3.0, `develop` branch, Frappe/ERPNext v16.
+- **Why it helps:** Shopify is the storefront most e-commerce clients already run — the modern, webhook-driven answer when a Shopify seller asks for ERPNext, replacing the old bundled REST connector.
+- **Note:** Needs Ecommerce Core installed first. Static tokens only work for custom apps created before 1 Jan 2026 — new shops use the OAuth 2.0 client-credentials flow.
+- **GitHub:** https://github.com/aerele/shopify
+- **Install:** `bench get-app https://github.com/aerele/ecommerce-core.git --branch develop` then `bench get-app https://github.com/aerele/shopify.git --branch develop`, then `bench --site <site> install-app ecommerce_core` and `install-app shopify_integration`
+- **Source:** https://discuss.frappe.io/t/whats-new-in-frappe-ecommerce-integrations/166093
+
+### Unicommerce Integration — standalone Unicommerce Uniware connector (announced 30 Nov)
+
+- **What:** A standalone integration connecting ERPNext with Unicommerce Uniware: catalogue and stock push to every connected channel, order/invoice/fulfilment import, cancellations and RTO/customer returns with draft Credit Notes, shipment manifests with PDF, and GRN upload through the Auto GRN API. GPL-3.0, `develop` branch, Frappe/ERPNext v16.
+- **Why it helps:** Unicommerce is the multichannel backbone for sellers on Indian marketplaces — a client on Uniware gets ERPNext as the back office without double entry, and the GRN/manifest flows cover the warehouse side too.
+- **Note:** Needs Ecommerce Core installed first. India/marketplace-focused — only relevant where the client actually runs Uniware.
+- **GitHub:** https://github.com/aerele/unicommerce
+- **Install:** `bench get-app https://github.com/aerele/ecommerce-core.git --branch develop` then `bench get-app https://github.com/aerele/unicommerce.git --branch develop`
+- **Source:** https://discuss.frappe.io/t/whats-new-in-frappe-ecommerce-integrations/166093
+
+### Ecommerce Core — shared foundation for the standalone connectors (announced 30 Nov)
+
+- **What:** The shared foundation the Shopify and Unicommerce apps sit on: product mapping, integration logs, warehouse mapping, inventory synchronisation, scheduling, customer and address mapping, and shared tax/pricing utilities. GPL-3.0, `develop` branch, Frappe/ERPNext v16.
+- **Why it helps:** Any future ecommerce connector (WooCommerce, Amazon, Daraz) can be built on the same contracts instead of from scratch — it is the piece that makes the next integration a week of work instead of a month.
+- **Note:** Not a connector by itself — install a compatible connector app after it.
+- **GitHub:** https://github.com/aerele/ecommerce-core
+- **Install:** `bench get-app https://github.com/aerele/ecommerce-core --branch develop`
+- **Source:** https://discuss.frappe.io/t/whats-new-in-frappe-ecommerce-integrations/166093
+
 ## 2026-12-02
 
 ### frappe_voice_ai — conversational payment reminders: AI voice agents that phone customers about overdue invoices
