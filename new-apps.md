@@ -67,6 +67,69 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/aerele/ecommerce-core --branch develop`
 - **Source:** https://discuss.frappe.io/t/whats-new-in-frappe-ecommerce-integrations/166093
 
+### frappe-web-form-recaptcha — Google reCAPTCHA v2 on public Frappe Web Forms (evening)
+
+- **What:** A Frappe v16 app that puts Google reCAPTCHA v2 (checkbox) on every public Web Form, including ones created later — no per-form setup. The site key is served to Guest web-form pages, the token is verified with Google before anything is saved, and a missing, invalid or reused token, a wrong hostname or an unreachable Google refuses the form. Logged-in users and API calls are not checked. MIT.
+- **Why it helps:** Every public lead/contact form on an ERPNext site is a spam target, and Frappe keeps captchas out of core. A small, well-tested fix — five minutes to install, and it protects every form at once.
+- **Note:** Needs a Google reCAPTCHA site key + secret in site config; without both keys the app does nothing. Do not write the secret with `bench set-config` — bench logs the whole command.
+- **GitHub:** https://github.com/team-obi-wan/frappe-web-form-recaptcha
+- **Install:** `bench get-app https://github.com/team-obi-wan/frappe-web-form-recaptcha`
+- **Source:** https://github.com/team-obi-wan/frappe-web-form-recaptcha
+
+### erpnext-shipping-integrations — PostNL shipping labels from the Delivery Note (evening)
+
+- **What:** Creates carrier shipping labels directly from ERPNext, starting with PostNL for parcels to the Netherlands, Belgium and Germany via the official PostNL APIs: one-click label from the Delivery Note, bulk print runs merged into one PDF for a thermal (A6) printer, void and reprint, tracking polled back into ERPNext, return labels on request or in the box, and a daily email when something needs attention. Carrier-neutral — other apps can add carriers and subscribe to its shipping events. MIT.
+- **Why it helps:** Clients who ship their own orders currently leave ERPNext to make labels. This keeps labels, printing, tracking and returns inside ERPNext — and the carrier-neutral design is the template for adding a Pakistani carrier the same way later.
+- **Note:** PostNL only for now, and NL/BE/DE only — a Europe-facing offer, not a Pakistan one. Test the print-run flow with a real thermal printer before promising it.
+- **GitHub:** https://github.com/candemiralp/erpnext-shipping-integrations
+- **Install:** `bench get-app https://github.com/candemiralp/erpnext-shipping-integrations`
+- **Source:** https://github.com/candemiralp/erpnext-shipping-integrations
+
+### rfm_erpnext — RFM customer segmentation, churn alerts and win-back (evening)
+
+- **What:** Scores every customer on Recency, Frequency and Monetary value from submitted Sales Invoices, places them in segments (Champions, Loyal Customers, At Risk, Cannot Lose Them) and shows the result in a visual workspace and on the Customer list/form. Configurable quantile or threshold scoring, churn alerts and win-back follow-ups. Reads only standard doctypes, no data export or BI tool needed. MIT, 1 star.
+- **Why it helps:** ERPNext reports answer "what did we sell", not "who stopped buying". This turns the same invoice data into a call list of slipping customers — a concrete, demo-able win for any sales-led client.
+- **Note:** Hours old, 1 star; default branch is `develop`. Run it against a copy of real data first and sanity-check the segments before showing a client.
+- **GitHub:** https://github.com/OneBook-ERP/rfm_erpnext
+- **Install:** `bench get-app https://github.com/OneBook-ERP/rfm_erpnext --branch develop`
+- **Source:** https://github.com/OneBook-ERP/rfm_erpnext
+
+### Real-Estate — full property management for ERPNext v15/v16 (evening)
+
+- **What:** End-to-end real-estate and property portfolio management: property/unit master with geo-coordinates and document vault, submittable lease agreements with renewal wizard and rent escalation, security-deposit ledger with automatic Journal Entries, a daily billing engine for rent, maintenance tracking, sales, owner statements, listings/inquiries, a tenant portal, portfolio dashboard and AI-generated tenancy clauses.
+- **Why it helps:** Property management is a real ERPNext vertical — builders, housing societies and property managers in Lahore all run on spreadsheets. A complete leasing + billing + maintenance suite is a pitchable package, not a custom build.
+- **Note:** No licence stated. Published today; screenshots in the README are from June 2026, so the code predates today's publication. The README's install command still points at the original `Zaryab03/real_estate` repo, which is no longer public — install from this copy instead. The repo also carries an empty `reve_consult` submodule; verify the install on a dev bench before quoting it.
+- **GitHub:** https://github.com/salmanadayatt/Real-Estate
+- **Install:** `bench get-app https://github.com/salmanadayatt/Real-Estate`
+- **Source:** https://github.com/salmanadayatt/Real-Estate
+
+### express_tally — Tally Prime → ERPNext migration, masters + transactions (evening)
+
+- **What:** Migrates data from Tally Prime to ERPNext over the Frappe REST API: masters (Account, Customer, Supplier, Contact, Address) and transactions (Purchase Invoice, Sales Invoice, Payment Entry, Journal Entry), driven by TDL files loaded in Tally Prime. A fixed fork of laxmantandon/express_tally. Requires the india-compliance app.
+- **Why it helps:** Tally is the accounting system most Pakistani and Indian SMEs already run — every Tally-to-ERPNext migration starts with this exact data move. A working migration tool turns a "we'll re-key everything" objection into a fixed-scope migration offer.
+- **Note:** A fork, not the original — the README's install command still points at laxmantandon/express_tally; install from this repo instead. Needs india-compliance installed first and TDL files loaded in Tally Prime; test the full migration on a trial company before quoting a client migration.
+- **GitHub:** https://github.com/omthakuralera/express_tally
+- **Install:** `bench get-app https://github.com/omthakuralera/express_tally`
+- **Source:** https://github.com/omthakuralera/express_tally
+
+### erpnext-ecommerce-integrations-shopify-extensions — refunds, payouts and fulfilment back to Shopify (evening)
+
+- **What:** Fills the gaps in the old `ecommerce_integrations` Shopify connector (v15): fulfilment and tracking pushed back to Shopify from ERPNext labels, delivery updates as the parcel moves, Shopify refunds becoming credit notes and refund payments with restocked items back in stock, return labels for Shopify-approved returns, Shopify Payments payouts and fees booked against the bank, and customer data requests/retention. MIT.
+- **Why it helps:** The old connector only brings Shopify data in — refunds and payouts never reached the books. For any client still on the v15 connector, this closes the loop without replacing the connector.
+- **Note:** Under construction — each feature arrives behind its own setting, off by default. Requires ERPNext + the old `ecommerce_integrations` app on version-15; it does NOT work with the new standalone Aerele Shopify app.
+- **GitHub:** https://github.com/candemiralp/erpnext-ecommerce-integrations-shopify-extensions
+- **Install:** `bench get-app https://github.com/candemiralp/erpnext-ecommerce-integrations-shopify-extensions`
+- **Source:** https://github.com/candemiralp/erpnext-ecommerce-integrations-shopify-extensions
+
+### assets_addon — Asset Card depreciation report for ERPNext Assets (evening)
+
+- **What:** Adds an Asset Card report (monthly depreciation schedule + summary) to ERPNext Assets, with a button on the submitted Asset form and automatic linking into the Assets workspace; includes an optional demo seed of 5 assets. MIT.
+- **Why it helps:** Asset-heavy clients (manufacturing, fleet, construction) ask for a per-asset depreciation card constantly, and ERPNext's standard asset reports don't show it this way. A small, focused add-on that answers a recurring accounts question.
+- **Note:** README is in Arabic (the app UI is standard ERPNext); single-report add-on, not a suite. Default branch is literally named `N`.
+- **GitHub:** https://github.com/wazen1/assets_addon
+- **Install:** `bench get-app https://github.com/wazen1/assets_addon.git --branch N`
+- **Source:** https://github.com/wazen1/assets_addon
+
 ## 2026-12-02
 
 ### frappe_voice_ai — conversational payment reminders: AI voice agents that phone customers about overdue invoices
