@@ -4,14 +4,14 @@ Every new app found during daily research, in one place. Only apps that can actu
 
 ## 2026-12-03
 
-### gohighlevel_connector — two-way GoHighLevel ↔ Frappe/ERPNext contact sync
+### gohighlevel_app — two-way GoHighLevel ↔ Frappe/ERPNext contact sync
 
 - **What:** Two-way contact synchronisation between GoHighLevel (leads, tags, owners, conversations) and Frappe/ERPNext (customers, quotes, invoices, projects). Names, email, phone and address sync both ways with a conflict policy, normalised before comparing, without either side overwriting the other's business data.
 - **Why it helps:** Agency and sales-led clients live in GoHighLevel while their money lives in ERPNext — this bridge replaces manual re-keying, and a working sync is a sellable integration service.
-- **Note:** No licence stated. Hours old, 0 stars — read the conflict policy and test on a dev bench before promising it to a client.
-- **GitHub:** https://github.com/Get-Growth-Venture/gohighlevel_connector
-- **Install:** `bench get-app https://github.com/Get-Growth-Venture/gohighlevel_connector`
-- **Source:** https://github.com/Get-Growth-Venture/gohighlevel_connector
+- **Note:** MIT (licence added since yesterday — the repo was renamed from gohighlevel_connector to gohighlevel_app). Hours old, 0 stars — read the conflict policy and test on a dev bench before promising it to a client.
+- **GitHub:** https://github.com/Get-Growth-Venture/gohighlevel_app
+- **Install:** `bench get-app https://github.com/Get-Growth-Venture/gohighlevel_app`
+- **Source:** https://github.com/Get-Growth-Venture/gohighlevel_app
 
 ### frappe-euer — German EÜR cash-basis profit report + VAT annual return (ERPNext v16)
 
