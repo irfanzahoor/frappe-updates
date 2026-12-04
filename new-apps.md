@@ -2,6 +2,35 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-04
+
+### Benchpress Scheduler — self-hosted booking links on your own Frappe site (Frappe v16)
+
+- **What:** Booking and scheduling for Frappe v16: booking links, team round robin, Google Meet and Zoho integrations, embeds on any page, and reports. Vue + Reka UI frontend, a wiki user guide and screenshots in the repo. By Benchpress.
+- **Why it helps:** Booking links on the team's own Frappe site instead of an external scheduler — and every service client that takes appointments (clinics, consultants, training) is a buyer for the same setup.
+- **Note:** MIT, created 4 Dec 2026, 0 stars — Frappe v16 only; test on a dev bench first.
+- **GitHub:** https://github.com/Venkateshvenki404224/benchpress_scheduler
+- **Install:** `bench get-app https://github.com/Venkateshvenki404224/benchpress_scheduler`
+- **Source:** https://github.com/Venkateshvenki404224/benchpress_scheduler
+
+### ZoomOps — multi-account Zoom meetings + webinars from Frappe Desk
+
+- **What:** Manage meetings and webinars across about 10 separate Zoom accounts from Desk: schedule, edit and cancel; two-way sync; attendance tracking; audit trail of every Zoom API call and meeting change. One Zoom Meeting DocType holds meetings and webinars; panelists with personal join links; registration with approve/deny in bulk; Find Free Account across all accounts; double-booking check per host. Server-to-Server OAuth per account, encrypted secrets. Built for Frappe v15, also targets v16.
+- **Why it helps:** Training sessions, webinars and client demos all run on Zoom — managing them from inside ERPNext, with attendance next to the customer record, turns a calendar chore into a sellable "training & webinar" workflow.
+- **Note:** MIT, created 4 Dec 2026, 0 stars — test on a dev bench first; needs a Zoom Server-to-Server OAuth app per account.
+- **GitHub:** https://github.com/sharif-basha/zoomops
+- **Install:** `bench get-app https://github.com/sharif-basha/zoomops`
+- **Source:** https://github.com/sharif-basha/zoomops
+
+### Welcome Aboard — access-request approvals in Telegram for ERPNext onboarding
+
+- **What:** Employee access requests live in ERPNext and managers approve them in Telegram (via Activepieces flows). Core rules are database-free and unit-tested without a bench. The project repo (AlionaVr/WelcomeAboard) holds the plan and deployment files; this is the app repo.
+- **Why it helps:** Onboarding access is a manual WhatsApp/email chase at most clients — a Telegram approval flow inside the HR process is a concrete onboarding improvement to offer with every HRMS implementation.
+- **Note:** MIT, created 4 Dec 2026, 0 stars — needs the Activepieces flows from the project repo to run end to end; test on a dev bench first.
+- **GitHub:** https://github.com/AlionaVr/welcome_aboard
+- **Install:** `bench get-app https://github.com/AlionaVr/welcome_aboard --branch main` then `bench install-app welcome_aboard`
+- **Source:** https://github.com/AlionaVr/welcome_aboard
+
 ## 2026-12-03
 
 ### gohighlevel_app — two-way GoHighLevel ↔ Frappe/ERPNext contact sync
