@@ -2,6 +2,26 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-05
+
+### Rao Rental — equipment rental (tools, generators, scaffolding) for ERPNext v16
+
+- **What:** Rental of power tools, generators and scaffolding on ERPNext v16: Rental Order with deposit, serial-tracked issue from yard to "On Rent", extensions, returns counted good/damaged/lost, billing to Sales Invoice (daily/weekly rates) and deposit settlement. Setup command creates the warehouses, accounts, service items and price lists.
+- **Why it helps:** Equipment hire is a real client vertical (tool hire, generator rental, scaffolding — common in construction) and this is a complete, ready-made workflow instead of custom-building rental on top of stock and sales.
+- **Note:** MIT, created 5 Dec 2026, 0 stars — test on a dev bench first; built for one hire business (Rao Tool Hire), drafted with Claude Code and reviewed by the author.
+- **GitHub:** https://github.com/satyambitm/rao_rental
+- **Install:** `bench get-app https://github.com/satyambitm/rao_rental`
+- **Source:** https://github.com/satyambitm/rao_rental
+
+### Rebuilds — rebuild jobs for Frappe/ERPNext (ECUs, gearboxes, …)
+
+- **What:** A customer asks for a unit to be rebuilt: public web form with instant reply (job number, price, shipping instructions), an 8-stage workflow (Requested → Received → Pre-tested → Handed Off → Received Back → Post-tested → Paid → Shipped), stage emails, pricing from Item Prices, then a Sales Invoice + payment link and a Purchase Invoice to the rebuilder. Leans on ERPNext's own wiring (Web Forms, Workflow, Email Templates, Item Prices, Payment Request); optional CRM Lead per request when Frappe CRM is installed.
+- **Why it helps:** Rebuild/remanufacturing service businesses (ECU, gearbox, electronics repair) are a real niche, and this is a complete self-serve flow — request, price, pay — that would otherwise be custom-built per client.
+- **Note:** AGPL-3.0, created 5 Dec 2026, 0 stars — requires ERPNext; test on a dev bench first. Published by Zephyrex Technologies Limited.
+- **GitHub:** https://github.com/JamesonRGrieve/frappe-rebuilds
+- **Install:** `bench get-app https://github.com/JamesonRGrieve/frappe-rebuilds`
+- **Source:** https://github.com/JamesonRGrieve/frappe-rebuilds
+
 ## 2026-12-04
 
 ### Benchpress Scheduler — self-hosted booking links on your own Frappe site (Frappe v16)
