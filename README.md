@@ -29,6 +29,7 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-05](updates/2026-12-05.md) — Quiet day: no new releases, no new blog post, no new weekly report, no new forum announcement; three new GitHub repos checked, none listable; still worth using: trial Frappe Cloud 2.0 public beta
 - [2026-12-04](updates/2026-12-04.md) — No new releases; DeskEasy 1.0.5 Data Teleport (copy records + settings between sites); new dev tools: creme multi-site bench runner, LedgerGate governed AI finance (MCP); GoHighLevel repo renamed to gohighlevel_app (links fixed)
 - [2026-12-03](updates/2026-12-03.md) — Framework v16.62.1 patch (single Flow fix); caught up the 30 Nov standalone Shopify/Unicommerce apps on Ecommerce Core; new apps: gohighlevel_app GoHighLevel sync, frappe-euer German EÜR, frappe_van_sales van-sales backend, erpnext_ui_theme design-token themes
 - [2026-12-02](updates/2026-12-02.md) — Four new apps: frappe_voice_ai AI voice payment reminders, erp_enhancements Arabic base for v16, frappe-flow-batch batch Flow runs, sales_commission_management commission engine; forum: construction implementation estimate request. Evening: ERPNext v16.62.0 released (Standard Cost valuation, Manufacturing operations toggle, BOM Browser, permission hardening) + five more apps: lily-productivity, launch_check go-live checks, alad-frappe Ethiopia payments, swift_theme, festival_themes
