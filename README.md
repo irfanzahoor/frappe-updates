@@ -29,6 +29,7 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-06](updates/2026-12-06.md) — No new releases; four new apps: NBrain MENA Compliance (Saudi ZATCA + Egypt ETA e-invoicing, 8 VAT jurisdictions), Frappe S3 Integration (S3/R2/MinIO attachment storage), Warehouse Labels (barcode/QR + CUPS/ZPL printing), Frappe Files MCP (ChatGPT file exchange + report exports); forum: Amazon integration question on the Ecommerce Core thread (Orders API deadline 27 Mar 2027).
 - [2026-12-05](updates/2026-12-05.md) — Quiet day: no new releases, no new blog post, no new weekly report, no new forum announcement; three new GitHub repos checked, none listable; still worth using: trial Frappe Cloud 2.0 public beta. Evening: CRM module removal in v17 confirmed — new CRM work goes on Frappe CRM; two new apps: Rao Rental (equipment hire) and Rebuilds (rebuild jobs with payment link).
 - [2026-12-04](updates/2026-12-04.md) — No new releases; DeskEasy 1.0.5 Data Teleport (copy records + settings between sites); new dev tools: creme multi-site bench runner, LedgerGate governed AI finance (MCP); GoHighLevel repo renamed to gohighlevel_app (links fixed)
 - [2026-12-03](updates/2026-12-03.md) — Framework v16.62.1 patch (single Flow fix); caught up the 30 Nov standalone Shopify/Unicommerce apps on Ecommerce Core; new apps: gohighlevel_app GoHighLevel sync, frappe-euer German EÜR, frappe_van_sales van-sales backend, erpnext_ui_theme design-token themes

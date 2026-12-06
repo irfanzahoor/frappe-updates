@@ -2,6 +2,44 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-06
+
+### NBrain MENA Compliance — Pan-MENA e-invoicing for ERPNext (Saudi ZATCA, Egypt ETA, 8 VAT jurisdictions)
+
+- **What:** Drop-in Frappe v15/v16 & ERPNext app for e-invoicing compliance across 8 MENA VAT jurisdictions: Saudi ZATCA Phase 1 & 2 (TLV Base64 QR + PIH Previous Invoice Hash SHA-256 chain from the official ZATCA genesis hash), Egypt ETA v1.0 (canonical serializer + SHA-256 document hash), 2- and 3-decimal MENA VAT (SA 15%, EG 14%, AE 5%, BH 10%, OM 5%, JO 16%, MA 20%, TN 19%), plus Jinja2 print-format filters for Arabic Tafqeet (amount in words), ZATCA QR, ETA hash, exact VAT and IBAN validation (18 Arab countries). Hooks on Sales Invoice and POS Invoice validate at submit.
+- **Why it helps:** ZATCA Phase 2 is a hard legal requirement for any Saudi business — an invoice without a valid QR and hash chain is non-compliant. This is a ready-made, MIT-licensed answer for Gulf clients instead of a custom e-invoicing build, and the same app covers Egypt, UAE, Bahrain, Oman, Jordan, Morocco and Tunisia.
+- **Note:** MIT, created 6 Dec 2026, 0 stars — small app (validation hooks + print-format helpers, no new DocTypes); test the ZATCA QR and PIH chain against ZATCA's own validator on a dev bench before promising compliance to a client. By NBrain (Eng. Nadeem Mohamed Badr El-Din).
+- **GitHub:** https://github.com/NBrain-Studio/frappe-nbrain-mena-compliance
+- **Install:** `bench get-app https://github.com/NBrain-Studio/frappe-nbrain-mena-compliance`
+- **Source:** https://github.com/NBrain-Studio/frappe-nbrain-mena-compliance
+
+### Frappe S3 Integration — S3-compatible attachment storage for Frappe v16 & ERPNext
+
+- **What:** Offloads ERPNext/Frappe attachments to S3-compatible storage (AWS S3, Cloudflare R2, MinIO, Backblaze B2) with zero core modifications — native Frappe hooks (`write_file`, `delete_file_data_content`), DocType include/exclude lists, minimum file size and extension filters, multipart upload for files ≥ 8 MB, two-way migration (Local ↔ S3), private files behind Frappe permission checks + short-lived pre-signed URLs, audit logging, and a tabbed S3 Storage Settings dashboard with live counts. First-class Cloudflare R2 and custom CDN support for zero-egress public delivery.
+- **Why it helps:** Attachments are what bloat ERPNext benches — invoices, HR documents and product images fill expensive SSDs and make `bench backup --with-files` balloon to tens of GB. Moving files to cheap object storage keeps servers lean and backups fast, and R2's zero egress makes it cheap to serve.
+- **Note:** MIT, created 6 Dec 2026, 0 stars — Frappe v16, Python 3.14+, has CI; test on a dev bench first, and plan the migration of existing local files (the app supports two-way migration).
+- **GitHub:** https://github.com/b0yx/frappe_s3_integration
+- **Install:** `bench get-app https://github.com/b0yx/frappe_s3_integration`
+- **Source:** https://github.com/b0yx/frappe_s3_integration
+
+### Warehouse Labels — barcode/QR labels + hierarchical storage locations for ERPNext v16
+
+- **What:** Warehouse location management (hierarchical physical storage locations up to 4 levels, bulk creation, automatic loose-stock locations, native ERPNext Warehouse integration) plus configurable barcode labels (Code 128 and QR, text-only, configurable dimensions/fonts, directional arrows, rendered previews, batch generation) printed via PDF, PNG, ZPL (thermal printers) or direct CUPS/IPP printing, with persistent printer profiles, print-job history, duplicate-submission protection and English/German translations. Hardware-tested on Brother PT-P700 (24 mm tape); Zebra-compatible via ZPL.
+- **Why it helps:** Stock-heavy clients (spare parts, workshops, warehouses) need physical identification of items and locations — this turns ERPNext's Warehouse tree into labelled, scannable locations instead of a custom print workflow, and the CUPS/ZPL printing is the part that is usually painful to build.
+- **Note:** MIT, v0.2.0, created 5 Dec 2026, 0 stars — requires ERPNext v16; test on a dev bench first, and confirm the label profile against the client's actual printer (Zebra hardware validation still pending per the README).
+- **GitHub:** https://github.com/bebbo666/warehouse-labels
+- **Install:** `bench get-app https://github.com/bebbo666/warehouse-labels`
+- **Source:** https://github.com/bebbo666/warehouse-labels
+
+### Frappe Files MCP — MCP gateway + ChatGPT file exchange + report/document exports for Frappe v16+
+
+- **What:** A portable Frappe v16+ app that wraps Frappe's built-in MCP server and adds bidirectional ChatGPT file exchange, Desk-parity private attachment reading (native MCP image vision, pure-Python extraction for PDF/DOCX/XLSX/CSV/TXT/JSON), and on-demand report & document exports — all behind a single OAuth-protected Streamable HTTP endpoint. 21 tools: the 13 native `frappe.mcp.tools` plus 8 file-exchange/export tools (`get_attachment`, `upload_and_attach_files`, `create_document_with_files`, `list_reports`, `run_and_export_report`, `export_document_pdf`, …). SSRF-hardened streaming downloads, files default to private with SHA-256 proof, full docs in the repo.
+- **Why it helps:** This is the missing piece for AI workflows on ERPNext: ChatGPT (or any MCP client) can read a client's attached invoice, upload a file straight onto a document, and export a report as XLSX/PDF — with Desk permissions enforced. It turns "AI assistant for ERPNext" from a demo into something that can touch real documents safely.
+- **Note:** MIT, created 5 Dec 2026, 0 stars — requires enabling MCP in System Settings; test on a dev bench first, and review the OAuth/host-allowlist settings before exposing the endpoint. By ztechnium.
+- **GitHub:** https://github.com/ztechnium/frappe_files_mcp
+- **Install:** `bench get-app https://github.com/ztechnium/frappe_files_mcp`
+- **Source:** https://github.com/ztechnium/frappe_files_mcp
+
 ## 2026-12-05
 
 ### Rao Rental — equipment rental (tools, generators, scaffolding) for ERPNext v16
