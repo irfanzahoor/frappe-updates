@@ -40,6 +40,42 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/ztechnium/frappe_files_mcp`
 - **Source:** https://github.com/ztechnium/frappe_files_mcp
 
+### Crema — AI brochure writer + in-Desk AI chat for Frappe
+
+- **What:** A Frappe app (`frappe_crema`, module **Crema AI**) with two Desk pages: a **Crema Brochure** page that takes a company name + website and writes a full company brochure in markdown (Save as PDF stores it as a Company Brochure record with the PDF attached), and a **CremaChat** page — a general chatbot with markdown replies, Stop/Copy/Regenerate/New chat, each chat saved as a Crema Assistant record. The LLM is configured in Crema Setting: Ollama, Gemini, OpenAI, Claude or Deepseek.
+- **Why it helps:** Two things clients actually ask for in one small app — an AI-written company profile/brochure from their own website, and an AI chat that lives inside Desk. Ollama support means the demo can run on a local model with no API key cost.
+- **Note:** MIT, created 6 Dec 2026, 0 stars, 2 commits — the README's install command uses `--branch version-1`, but no such branch/tag exists (default branch is `master`); install from the plain URL. The `openai` Python package is not in `pyproject.toml` yet — install it in the bench env before use. Test on a dev bench first.
+- **GitHub:** https://github.com/PatelAasif-Official/CremaFrappe
+- **Install:** `bench get-app https://github.com/PatelAasif-Official/CremaFrappe`
+- **Source:** https://github.com/PatelAasif-Official/CremaFrappe
+
+### frappe-part11 — FDA 21 CFR Part 11 compliance for ERPNext
+
+- **What:** FDA 21 CFR Part 11 compliance for ERPNext — hash-chained audit trails, electronic signatures, immutable records. The app (`frappe_part11`, module `part11_core`) ships a `doctype` folder plus `audit.py` and `integrity.py` for the hash chain and signature logic.
+- **Why it helps:** Pharma and life-science clients cannot use ERPNext in regulated production without Part 11 controls (e-signatures + tamper-evident audit trails). A ready-made starting point instead of a custom compliance build.
+- **Note:** No licence file visible, created 6 Dec 2026, 0 stars, 1 commit, very thin README — verify the hash chain and e-signature flow on a dev bench before promising Part 11 compliance to any client.
+- **GitHub:** https://github.com/GuapoCloud69/frappe-part11
+- **Install:** `bench get-app https://github.com/GuapoCloud69/frappe-part11.git`
+- **Source:** https://github.com/GuapoCloud69/frappe-part11
+
+### VEX Pay — payment gateway for ERPNext (Venezuela, VES/USDT)
+
+- **What:** A Frappe app (`vexpay_erpnext`, v0.1.0 beta) that adds VEX Pay as a payment gateway to ERPNext v15 and v16. Customers pay a Payment Request on VEX Pay's hosted checkout in bolívares or USDT; when VEX Pay reports the payment, ERPNext records the Payment Entry against the invoice or order. Webhook registered on save, plus a 10-minute scheduled check for missed webhooks. Full guide at https://docs.vexpay.app/erpnext.
+- **Why it helps:** Venezuela-only, so not a product for NexTash clients directly — but a complete, tested reference for building a payment gateway on Frappe's `payments` app, which is exactly the pattern a JazzCash/Easypaisa gateway for Pakistani clients would follow.
+- **Note:** MIT, created 6 Dec 2026, 0 stars — v0.1.0 beta, Venezuela-only (VES/USDT); requires the `payments` app on the same site; refunds are recorded by hand. Read-only mirror — issues welcome, PRs can't be merged there. Test with a Test key before any live payments.
+- **GitHub:** https://github.com/chuventures/vexpay-erpnext
+- **Install:** `bench get-app https://github.com/chuventures/vexpay-erpnext`
+- **Source:** https://github.com/chuventures/vexpay-erpnext
+
+### Project From Sales Order — templated projects on submit
+
+- **What:** Creates the project for a submitted Sales Order using a **Project Template**, so the project starts with its tasks instead of starting empty. ERPNext's built-in Create → Project copies header fields but leaves the template empty, and a template set later never creates tasks — this app closes exactly that gap. Never blocks an order (creation is queued after commit), idempotent (one project per order), runs as Administrator, estimated costing defaults to net total.
+- **Why it helps:** Project-based clients (engineering, services, construction, implementation work) live on Sales Order → Project, and today that handover is manual. This automates it with zero core changes and no monkeypatching.
+- **Note:** MIT, created 6 Dec 2026, 0 stars — canonical repo is git.openso.de (the GitHub repo is its mirror); the app installs switched off until enabled in settings. ERPNext v15, v16 and v17 compatible.
+- **GitHub:** https://github.com/openso-de/project-from-sales-order
+- **Install:** `bench get-app https://git.openso.de/openso/project-from-sales-order`
+- **Source:** https://github.com/openso-de/project-from-sales-order
+
 ## 2026-12-05
 
 ### Rao Rental — equipment rental (tools, generators, scaffolding) for ERPNext v16
