@@ -31,6 +31,42 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** Standalone service — `uv venv && uv pip install -e ".[dev]"` then `.venv/bin/python -m audrey.server` (http://localhost:8040/overview); optional real ERPNext via `scripts/erp_seed.py`
 - **Source:** https://github.com/jaidevk04/Audrey
 
+### tillpost — offline-first POS for small clothing shops, on ERPNext
+
+- **What:** Offline-first POS: an Android phone app and a Linux counter app from one Flutter codebase, with an ERPNext backend (the `tillpost` Frappe app). Phone sells offline (outbox, never counted twice), offline catalog with photos, camera barcode scan, Bluetooth label printing; counter does keyboard-first selling, held carts, discounts, split payment, bKash/Nagad mobile payments matched from SMS, purchasing with landed costs, customers/loyalty/halkhata credit, cash shifts and reports. ERPNext does the real bookkeeping.
+- **Why it helps:** Built for shops where the internet comes and goes and payment is cash + mobile money — the exact conditions of small retail in Pakistan and Bangladesh. A ready-made POS offer for retail/clothing clients, and a Flutter + ERPNext reference.
+- **Note:** GPL-3.0, created 7 Dec 2026, 0 stars — but running in production in a family clothing shop in Bangladesh since Nov 2026, 380 Flutter tests + ~290 backend tests, demo shop in Docker. bKash/Nagad are Bangladesh mobile money (JazzCash/Easypaisa would need adapting).
+- **GitHub:** https://github.com/sbferdous/tillpost
+- **Install:** No direct `bench get-app` — the Frappe app is in `backend/`; demo shop via `docker compose up -d`, see the repo README
+- **Source:** https://github.com/sbferdous/tillpost
+
+### WAsal for ERPNext — send invoices and orders to customers on WhatsApp
+
+- **What:** A Frappe app that sends Sales Invoice, Quotation, Sales Order, Delivery Note and Payment Entry to customers on WhatsApp as a PDF with a message, via the WAsal service. Link the company number once by QR scan (no Meta approval, no templates); auto-send on submit; WhatsApp as a channel in ERPNext Notifications (incl. payment reminders); one number per company; Jinja messages; customer WhatsApp numbers auto-filled; delivery log (sent/delivered/read/failed).
+- **Why it helps:** WhatsApp is where Pakistani customers actually read messages — invoices sent there get seen. One click or automatic on submit, plus payment reminders on the channel customers check.
+- **Note:** MIT, created 7 Dec 2026, 0 stars — brand-new. Depends on the third-party WAsal service (free API key from wasal.codexters.io; plans/limits apply, one key per site). QR-linked sessions can be less stable than the official WhatsApp Business API. Test on a dev bench first.
+- **GitHub:** https://github.com/UsmanSanawar/wasal_erpnext_whatsapp
+- **Install:** `bench get-app --branch version-16 https://github.com/UsmanSanawar/wasal_erpnext_whatsapp` (branches version-14/15/16) then `bench --site your-site install-app wasal_erpnext`
+- **Source:** https://github.com/UsmanSanawar/wasal_erpnext_whatsapp
+
+### Launch Check — go-live readiness report for ERPNext v16
+
+- **What:** A read-only "Launch Readiness" report: pick a company and go-live date, get Pass/Warning/Blocker per check. Blockers: fiscal year covers go-live, GL debits = credits, Temporary Opening nets to zero, default accounts/cost center/round-off set. Warnings: unvalued stock, negative stock, duplicate tax IDs, missing UOM conversions, drafts left open.
+- **Why it helps:** Go-live mistakes surface months later. Run this in the go-live meeting and every blocker it finds is billable fix work before go-live instead of a fire after it.
+- **Note:** MIT, repo created 2 Dec 2026, announced on the forum 7 Dec 2026. Tested on a small demo company with the standard Indian chart of accounts. Also on the Frappe Cloud Marketplace.
+- **GitHub:** https://github.com/s1dharthpv/launch_check
+- **Install:** `bench get-app https://github.com/s1dharthpv/launch_check` (default branch is `develop`)
+- **Source:** https://discuss.frappe.io/t/launch-check-find-go-live-problems-before-you-post-real-transactions-frappe-v16/166242
+
+### Closeout — pre-close checklist before you post a Period Closing Voucher
+
+- **What:** A read-only "Close Readiness" report for one company and fiscal year: GL balanced to year end, no drafts, bank reconciled, no unallocated payments, earlier years closed, no pending/failed repost jobs, Stock Closing Entry done, depreciation booked, FX balances vs year-end rate.
+- **Why it helps:** Period close is when hidden messes surface. Check them before submit instead of after — a small, repeatable year-end close service for every client with a December year end.
+- **Note:** MIT, repo created 24 Nov 2026, announced on the forum 7 Dec 2026. Depreciation check flags rows booked via own journal entries; FX uses only the site's Currency Exchange records. Also on the Frappe Cloud Marketplace.
+- **GitHub:** https://github.com/s1dharthpv/closeout
+- **Install:** `bench get-app https://github.com/s1dharthpv/closeout` (default branch is `develop`)
+- **Source:** https://discuss.frappe.io/t/closeout-a-pre-flight-checklist-before-you-post-a-period-closing-voucher-frappe-v16/166241
+
 ## 2026-12-06
 
 ### NBrain MENA Compliance — Pan-MENA e-invoicing for ERPNext (Saudi ZATCA, Egypt ETA, 8 VAT jurisdictions)
