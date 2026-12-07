@@ -49,15 +49,6 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app --branch version-16 https://github.com/UsmanSanawar/wasal_erpnext_whatsapp` (branches version-14/15/16) then `bench --site your-site install-app wasal_erpnext`
 - **Source:** https://github.com/UsmanSanawar/wasal_erpnext_whatsapp
 
-### Launch Check — go-live readiness report for ERPNext v16
-
-- **What:** A read-only "Launch Readiness" report: pick a company and go-live date, get Pass/Warning/Blocker per check. Blockers: fiscal year covers go-live, GL debits = credits, Temporary Opening nets to zero, default accounts/cost center/round-off set. Warnings: unvalued stock, negative stock, duplicate tax IDs, missing UOM conversions, drafts left open.
-- **Why it helps:** Go-live mistakes surface months later. Run this in the go-live meeting and every blocker it finds is billable fix work before go-live instead of a fire after it.
-- **Note:** MIT, repo created 2 Dec 2026, announced on the forum 7 Dec 2026. Tested on a small demo company with the standard Indian chart of accounts. Also on the Frappe Cloud Marketplace.
-- **GitHub:** https://github.com/s1dharthpv/launch_check
-- **Install:** `bench get-app https://github.com/s1dharthpv/launch_check` (default branch is `develop`)
-- **Source:** https://discuss.frappe.io/t/launch-check-find-go-live-problems-before-you-post-real-transactions-frappe-v16/166242
-
 ### Closeout — pre-close checklist before you post a Period Closing Voucher
 
 - **What:** A read-only "Close Readiness" report for one company and fiscal year: GL balanced to year end, no drafts, bank reconciled, no unallocated payments, earlier years closed, no pending/failed repost jobs, Stock Closing Entry done, depreciation booked, FX balances vs year-end rate.
