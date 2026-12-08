@@ -31,6 +31,24 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** Not a Frappe app — no `bench get-app`. `pip install git+https://github.com/TDC-HussainAJ/zk-attendance-erpnext`, then `zk-attendance sync attlog.dat -c config.toml --from 2026-03-01 --to 2026-03-31 --apply` (dry run without `--apply`)
 - **Source:** https://github.com/TDC-HussainAJ/zk-attendance-erpnext
 
+
+### Solvronix Pilot Connector — ask ERPNext questions in plain language, read-only
+
+- **What:** A Frappe Cloud Marketplace app that adds an **Ask Pilot** button to every ERPNext desk page. Ask in plain language — "which customers are overdue more than 60 days?", "top 10 items by sales this quarter" — and get an answer with links to the source lists, records and reports it used, so every number can be checked. Read-only: it never creates, edits or submits documents. Users sign in through ERPNext's own OAuth 2.0 (with PKCE), each with their own account, so role permissions apply as normal, and you choose which roles see the button. It also makes phone alerts instant (assignments, mentions, approvals) and gives a short address (`your-erpnext/pilot`).
+- **Why it helps:** The first AI-over-your-own-data offer that is safe to put in front of a client: read-only, permission-respecting, every answer checkable against the records it cites. A low-risk demo for any client who asks "can AI answer questions about my business?" — and a natural front end for the AI-bookkeeping work (Pilot answers the questions, the bookkeeping template does the posting).
+- **Note:** Works with ERPNext / Frappe **version 16 only**. A Pilot account is required; free plan to try. No public GitHub repo found; announced on the forum 8 Dec by its builder (Solvronix). Pricing beyond the free plan is not stated — check before quoting.
+- **Marketplace:** https://frappecloud.com/marketplace/apps/solvronix_pilot_connector
+- **Install:** Frappe Cloud Marketplace (install on the site, connect at pilot.solvronix.com, reload). Self-hosted bench steps in the docs at https://pilot.solvronix.com.
+- **Source:** https://discuss.frappe.io/t/pilot-connector-ask-your-erpnext-questions-in-plain-language-read-only/166266
+
+### ERPNext Archive (erpnext_archive) — invoice PDFs locked in S3, unchanged, for as long as the law demands
+
+- **What:** A Frappe app that archives each submitted Sales Invoice **once, unchanged**, in Amazon S3 (or any S3-compatible store) with Object Lock. Renders the PDF once, stores it as a private File on the invoice, records its SHA-256 in read-only fields; later calls return the same file and refuse if it was changed or deleted. A background job uploads with the checksum; in **Production** mode it sets an Object Lock (`COMPLIANCE`) until 31 December of the posting year plus the retention years. A daily check verifies every invoice has a matching locked object; missing objects are re-uploaded from the stored file, never re-rendered. Cancelling never deletes (object tagged `storniert=1`, credit note is a new object). Other apps can request the archived PDF through an `invoice_pdf_provider` hook.
+- **Why it helps:** Audit-proof invoice retention is a requirement clients discover only when an auditor asks — and by then the original PDF is usually gone or re-rendered. Built for German retention rules (GoBD, 8 years), but the pattern is universal: any client who must prove "this is the invoice the customer received" needs render-once + hash + lock, and this app does all three with a daily reconciliation check.
+- **Note:** GPL-3.0, created 8 Dec 2026, 0 stars — brand-new, but complete: real DocTypes, hooks, storage + reconcile code, CI and tests. Default branch is `develop`, not `main`. Switch to Production only with an Object Lock bucket and final invoice data — compliance-locked objects cannot be deleted by anyone, including the account root, until the date passes. Test on a dev bench with a test bucket first.
+- **GitHub:** https://github.com/clicktrend/erpnext_archive
+- **Install:** `bench get-app https://github.com/clicktrend/erpnext_archive` then `bench --site <site> install-app erpnext_archive`. S3 credentials in `site_config.json` (`archive_s3_key`, `archive_s3_secret`); bucket/mode in *Archive Settings*.
+- **Source:** https://github.com/clicktrend/erpnext_archive
 ## 2026-12-07
 
 ### frappe-simplefin — US bank feeds into ERPNext via SimpleFIN Bridge
