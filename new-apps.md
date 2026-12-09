@@ -2,6 +2,24 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-09
+
+### BOTS4.me Connect (bots4me_connect) — guided setup page connecting ERPNext to BOTS4.me (email orders in, payment reminders out)
+
+- **What:** A Frappe app (`bots4me_connect`) that adds a guided setup page (**BOTS4.me Connect**, `/app/bots4me-connect`) for System Managers, walking them through connecting their ERPNext site to BOTS4.me, an external service by TreeLab OÜ (Estonia). The page covers the three connection steps and explains why each role is needed: (1) create an integration user "BOTS4.me Integration" with the roles Sales User, Purchase User, Stock User, Accounts User, Sales Master Manager and Purchase Master Manager — without the two Master Manager roles ERPNext hides prices from the API; a button opens an empty New User form, you fill it in and save it yourself; (2) generate the API key and API secret on the user (Settings → API Access — the secret is shown once); (3) enter the ERPNext URL, API key and API secret in BOTS4.me. The app itself contains no business logic and makes no network calls — it sends no data, stores no data and creates no users, roles or keys; it only adds the page and an entry on the apps screen. The site's own address is shown on the page, ready to copy into BOTS4.me. The BOTS4.me apps that work with ERPNext today: **Mail2ERP** (ERPNext 15–16 — customer orders and RFQs that arrive by email, PDF, Excel or scanned images, in any language, go into ERPNext) and **AutoCASH** (finds overdue invoices in ERPNext and sends payment reminders). BOTS4.me accesses records only through the API key and only as far as the integration user's roles allow; the key and secret are encrypted with RSA-2048 the moment they are saved; to stop access, generate new keys or disable the user.
+
+- **Why it helps:** Orders arriving by email is how most trading and distribution clients actually work in Pakistan — a customer emails a PDF order and someone retypes it into ERPNext. Mail2ERP is the ready-made answer for that, and AutoCASH is the same for the other daily chore: chasing overdue invoices. The setup page itself is the useful part for a consultant: the roles and the Master Manager detail are exactly what trips people up when wiring an external service to ERPNext's REST API. It is a small, honest on-ramp to offer a client: install the page, walk the three steps, and the email-order flow is live without writing an integration.
+
+- **Note:** MIT, created 9 Dec 2026, 0 stars, 4 commits — brand-new and hours old, but complete: real app code, screenshots folder, CI and a thorough README. The app itself does nothing except guide the setup — the real work (Mail2ERP, AutoCASH) runs on BOTS4.me's servers and needs a BOTS4.me account; pricing is not stated, so check it before quoting a client. Requires ERPNext (v15 and v16). Test on a dev bench first, and use a dedicated integration user with only the roles the service needs.
+
+- **GitHub:** https://github.com/support-bots4me/bots4me_connect
+
+- **Install:** `bench get-app https://github.com/support-bots4me/bots4me_connect` then `bench --site your-site install-app bots4me_connect`
+
+- **Marketplace:** https://frappecloud.com/marketplace/apps/bots4me_connect
+
+- **Source:** https://github.com/support-bots4me/bots4me_connect
+
 ## 2026-12-08
 
 ### Rx Delivery (rx_delivery) — pharmacy deliveries on ERPNext, from the till to the door
