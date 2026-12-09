@@ -20,6 +20,53 @@ Every new app found during daily research, in one place. Only apps that can actu
 
 - **Source:** https://github.com/support-bots4me/bots4me_connect
 
+
+### StageSafe (stagesafe) — one command that turns a restored production backup into a safe staging site
+
+- **What:** A Frappe app (`stagesafe`) that adds a bench command, `bench --site <site> sanitize`, for the job every consultant does by hand: restoring a production backup onto a test site without leaking real data or letting the clone act on the world. It disables outbound integrations and locks outgoing mail, removes stored secrets, resets passwords (the new password for every user, Administrator included, is printed once before the report), and masks personal data (users, contacts, addresses, employees, and the main ERPNext party and transaction doctypes). `--dry-run` shows the plan first and changes nothing; `--rules` takes your own rules for custom fields. A `sanitize-protect` command run once on production makes it impossible to run there by mistake. It prints what it did not cover too: `User.name` and document names stay as they are, so real emails and names can still show up in links and `owner` fields; files, free-text fields and custom fields outside your rules are not touched. Frappe v15 and v16, MariaDB only (parts use raw SQL on `__Auth` and `tabSessions`, so no Postgres). ERPNext, HRMS, India Compliance and payments doctypes are handled when installed.
+- **Why it helps:** Every staging restore today is a manual checklist — and missing one item means a test site emailing real customers or an integration firing twice. This turns it into one command with a dry run, and the protect command is the guard against running it on production by accident. It is the first thing to install on any bench that restores client backups.
+- **Note:** MIT, repo created 8 Dec 2026, announced on the Forum 9 Dec, 0 stars — brand-new, but complete: real app code, CI, PRIVACY.md, SUPPORT.md and a thorough README. Large sites untested — it has only run on small data, says the author. Test on a dev bench first, and run `--dry-run` before the real thing.
+- **GitHub:** https://github.com/s1dharthpv/stagesafe
+- **Install:** `bench get-app https://github.com/s1dharthpv/stagesafe` then `bench --site your-site install-app stagesafe`
+- **Marketplace:** https://frappecloud.com/marketplace/apps/stagesafe
+- **Source:** https://discuss.frappe.io/t/stagesafe-make-a-restored-production-backup-safe-to-test-on-frappe-v15-and-v16/166282
+
+### Lifegence Scanner (lifegence_scanner) — Vision AI document scanning: receipts, POs and quotations into structured ERPNext data
+
+- **What:** A Frappe app (`lifegence_scanner`) that reads receipts, business cards, quotations, purchase orders, delivery notes and other documents from images or PDFs with Vision AI, and saves the extracted fields as structured data next to the files in Lifegence Drive. Scan templates define the fields to extract (label, type, required), the instructions for the model and a JSON Schema for the output; background scan jobs run the extraction and results land in Lifegence Drive. Part of Lifegence Cloud, where it is one of the standard apps.
+- **Why it helps:** Supplier invoices and receipts arriving as paper/PDF scans is the same manual-entry problem as emailed orders — this is the OCR side of it, and the template + JSON Schema approach means the fields land structured instead of as loose text. The natural pair for a client that already scans paperwork into ERPNext.
+- **Note:** Apache-2.0, created 9 Dec 2026, 0 stars — brand-new, but complete: real app code, CI, issue/PR templates and a thorough README. Needs the companion app Lifegence Drive (https://github.com/lifegence/lifegence_drive) for the results to land in, and the Vision AI extraction runs through Lifegence's service — check what it costs before quoting a client. Test on a dev bench first.
+- **GitHub:** https://github.com/lifegence/lifegence_scanner
+- **Install:** `bench get-app https://github.com/lifegence/lifegence_scanner` then `bench --site your-site install-app lifegence_scanner`
+- **Source:** https://github.com/lifegence/lifegence_scanner
+
+### Supplier Portal (supplier_portal) — suppliers register themselves, pass KYC, and see their POs, RFQs and invoices
+
+- **What:** A Frappe app (`supplier_portal`) for ERPNext v16 that gives suppliers a self-service portal. Suppliers register themselves through an open link (`/supplier-registration`, shareable on WhatsApp or a website) or an emailed invitation that expires after a set number of days; they upload KYC documents and sign agreements, and verifiers approve or reject each document. Once approved, the supplier sees their Purchase Orders, RFQs (and can quote against them) and Invoices.
+- **Why it helps:** Supplier onboarding and RFQ chasing is email-and-WhatsApp work for most trading and manufacturing clients — a portal that collects KYC and lets suppliers quote against RFQs themselves takes that off the buyer's desk. The invitation link with expiry is the practical detail: it keeps the open registration link from becoming a spam door.
+- **Note:** No licence file stated, created 9 Dec 2026, 0 stars — brand-new and hours old, but complete: real app code, four doctypes (Supplier Registration, Supplier Invitation, Supplier Document Type, Supplier Portal Settings) and a thorough README. No licence means check with the author before using it for a paying client. Test on a dev bench first.
+- **GitHub:** https://github.com/sumitsinghyadav-glitch/supplier-portal
+- **Install:** `bench get-app https://github.com/sumitsinghyadav-glitch/supplier-portal` then `bench --site your-site install-app supplier_portal`
+- **Source:** https://github.com/sumitsinghyadav-glitch/supplier-portal
+
+### My Alerts (my_alerts) — every bell notification as a real-time popup, plus desktop notifications
+
+- **What:** A small Frappe app (`my_alerts`) that shows every ERPNext bell notification (Alert, Assignment, Mention, Share, Energy Point) as a bottom-right popup in real time, plus a desktop notification when the browser is minimised or another tab is in front. Clicking a popup opens the document. Energy Point popups can be switched off in `my_alerts/alerts.py` (`SKIP_TYPES`).
+- **Why it helps:** Desk notifications are easy to miss — an assignment or mention sits in the bell until someone looks. A popup that follows the user across tabs is the smallest fix for "I didn't see the assignment", and the desktop notification covers the minimised-browser case. A five-minute install for any client whose team complains about missing assignments.
+- **Note:** MIT, created 9 Dec 2026, 0 stars — brand-new and hours old, small (13 files) but complete: real code, install steps in the README. Test on a dev bench first.
+- **GitHub:** https://github.com/SarveshLahare/my_alerts
+- **Install:** `bench get-app https://github.com/SarveshLahare/my_alerts` then `bench --site YOUR_SITE install-app my_alerts` then `bench build --app my_alerts` and `bench restart`
+- **Source:** https://github.com/SarveshLahare/my_alerts
+
+### Sales Esign (sales_esign) — e-signing for sales orders
+
+- **What:** A Frappe app (`sales_esign`) for signing sales orders — the app adds e-signature support to the sales flow, with a full design doc (FSD, setup guide, technical design) in its `docs/` folder.
+- **Why it helps:** Clients that email quotations and orders back and forth still print, sign, scan and re-upload — an in-ERPNext signature step closes that loop inside the Sales Order itself. Small, but it removes a paper step from the most common document in the system.
+- **Note:** MIT (copyright line still has `[year] [fullname]` placeholders), created 9 Dec 2026, 0 stars — brand-new, real app code with docs, but the README is thin (install only) and it installs from the `develop` branch, so treat it as early: read the docs folder before offering it to a client, and test on a dev bench first.
+- **GitHub:** https://github.com/laidalavenia/Sales-Esign-Erpnext
+- **Install:** `bench get-app https://github.com/laidalavenia/Sales-Esign-Erpnext --branch develop` then `bench --site your-site install-app sales_esign`
+- **Source:** https://github.com/laidalavenia/Sales-Esign-Erpnext
+
 ## 2026-12-08
 
 ### Rx Delivery (rx_delivery) — pharmacy deliveries on ERPNext, from the till to the door
