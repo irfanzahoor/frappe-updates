@@ -29,6 +29,8 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-10](updates/2026-12-10.md) — No new releases; one new app: Package Desk (Frappe 15 app for the security-guard parcel desk — receive, search, collect with signature, WhatsApp notices via WAHA). Frappe Gems 4,323 apps, ERPNext 42,018 stars.
+
 - [2026-12-09](updates/2026-12-09.md) — Morning: no new releases; one new app: BOTS4.me Connect (guided setup page connecting ERPNext to BOTS4.me — Mail2ERP email orders/RFQs into ERPNext, AutoCASH overdue payment reminders). Evening: ERPNext v16.63.0 + v15.129.0 (breaking change: Financial Report Template custom API rows need registered methods), Framework v16.65.0, CRM v16.8.0, Insights v3.51.2; five new apps: StageSafe (safe staging restores), Lifegence Scanner (Vision AI document scanning), Supplier Portal, My Alerts, Sales Esign; Frappe Gems 4,320 apps, ERPNext 42,013 stars.
 
 - [2026-12-08](updates/2026-12-08.md) — No new releases; three new apps: Rx Delivery (pharmacy deliveries on ERPNext, till → dispatch → courier phone → cash-up), ai-bookkeeping-erpnext (tested template for AI agents running double-entry books on ERPNext), zk-attendance-erpnext (ZKTeco USB export → ERPNext Attendance with break-aware hours); forum: Maxwell Morais returns to the community, three live ZKTeco/biometric threads; Frappe Gems 4,312 apps, ERPNext 41,965 stars.

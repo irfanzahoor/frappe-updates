@@ -2,6 +2,22 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-10
+
+### Package Desk (package_desk) — the guard-room parcel desk: receive, search, collect, WhatsApp the resident
+
+- **What:** A Frappe 15 app (`package_desk`) for the security-guard package desk at a residential building, office or hospital. A `package-desk` page (`/app/package-desk`) with three zones: **Receive** — enter the receiver (optionally a linked Resident), block, storage location and an optional package photo; the Package is saved at once and the WhatsApp notice goes out in the background; **Search / "Where is it?"** — find packages by block, name or package number; **Collect** — needs the collector's name, a phone, a native signature and a collection photo, and only `Received` packages can be collected. Roles keep the desk honest: **Security Guard** uses the page but cannot change status or notification fields (enforced by the Package controller), **Package Desk Manager** owns masters, settings and corrections, **System Manager** has full access. Notifications go over WhatsApp through WAHA, enqueued on the `short` queue after commit with up to 5 retries and exponential backoff; a `notification_sent` flag stops duplicates. A fully mocked test suite covers the sender, retries, phone normalisation, page services, controller guards, roles and report columns.
+
+- **Why it helps:** Every housing society, office tower and hospital in Pakistan has a guard desk where parcels land in a paper register — and "mera parcel kahan hai?" is a daily question. This puts the whole flow (receive → find → collect with proof → WhatsApp notice) inside Frappe, with a signature and photo as proof of handover. It is a ready-made add-on to offer any residential or commercial client, and it pairs naturally with a property-management or facility-management implementation.
+
+- **Note:** MIT, created 10 Dec 2026, 0 stars, 2 commits — brand-new and hours old, but complete: real app code, a thorough README and a mocked test suite. Frappe 15 only (the README says "A Frappe 15 app"); installs from the `develop` branch; phone numbers are normalised to the Malaysian form (a leading `0` becomes `60`), so adapt that to Pakistan (`92`) before offering it locally; and it needs a WAHA WhatsApp gateway running (default `http://localhost:3000`). Test on a dev bench first.
+
+- **GitHub:** https://github.com/hisham733/package_desk
+
+- **Install:** `bench get-app https://github.com/hisham733/package_desk --branch develop` then `bench --site your-site install-app package_desk`
+
+- **Source:** https://github.com/hisham733/package_desk
+
 ## 2026-12-09
 
 ### BOTS4.me Connect (bots4me_connect) — guided setup page connecting ERPNext to BOTS4.me (email orders in, payment reminders out)
