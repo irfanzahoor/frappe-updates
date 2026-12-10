@@ -18,6 +18,107 @@ Every new app found during daily research, in one place. Only apps that can actu
 
 - **Source:** https://github.com/hisham733/package_desk
 
+
+## Evening — 21:06 PKT
+
+### Q Agent (ai_quantumberg) — a permission-aware AI chat agent that lives in Desk
+
+- **What:** A Frappe v16 AI chat app (`ai_quantumberg`) that works across any installed app — ERPNext, CRM, HRMS, Education, Healthcare, custom apps. It adds a Q Agent page (`/desk/q-agent`), a side panel and a persistent floating bot (Alt+Q to open/close), plus Q Agent Settings. You pick the LLM provider — Anthropic, OpenAI, OpenAI-compatible, Google Gemini, Mistral and more — with your own API key. The safety design is the point: the LLM never touches the database directly, it can only call registered tools, and every result passes permission checks (current user's Frappe permissions, Q agent restrictions, protected-field filtering). Writes (create, update, delete, submit, cancel, bulk) are proposed first and only run after you confirm on a card, with the server re-checking everything; no `ignore_permissions`, no arbitrary SQL, no `frappe.set_user`. It also does voice (edge-tts), generated files, web links and a chat/audit log.
+
+- **Why it helps:** Clients keep asking "can AI answer questions from our ERP data?" — this is the ready-made, permission-safe answer inside Desk, with your own provider key. The confirmed-write flow is exactly what makes it sellable: the AI proposes, a human confirms, nothing silent happens. Compare with Frappe's own v16 MCP endpoint and Flow before choosing.
+
+- **Note:** MIT, created 10 Dec 2026, 0 stars, 1 commit — brand-new and hours old, but substantial: real app code, hooks, tests, a thorough README. Bring your own LLM API key (cost is yours); Frappe v16 only. Test on a dev bench first, and check the Q Agent restrictions against your doctypes before offering it.
+
+- **GitHub:** https://github.com/erp-quantumberg/erpnext-qdynamics-ai-assistant
+
+- **Install:** `bench get-app https://github.com/erp-quantumberg/erpnext-qdynamics-ai-assistant` then `bench --site your-site install-app ai_quantumberg`
+
+- **Source:** https://github.com/erp-quantumberg/erpnext-qdynamics-ai-assistant
+
+### Nodecode AI (frappe_nodecode) — zero-data-retention AI workbench + security screening for Frappe
+
+- **What:** A Frappe app (`frappe_nodecode`, v15 and v16) from Foresight Labs (EU, GDPR compliant) that adds an AI workbench to Desk, powered by Nodecode Cyber v1 (1M-context coding/security model) and Decide v1 (fast policy/spam/security classifier) — with **memory-only zero data retention**, so ERP records, tickets and audits are never logged, stored or trained on. It adds a Nodecode Settings single DocType (API key in Frappe's encrypted Password store, model defaults, timeouts, token limits, field redaction rules, one-click Test Connection), a Prompt Template DocType (reusable prompts scoped to DocTypes, safe `{field}` substitution), and a Workbench Desk page for document analysis, drafting, translation, security review and ad-hoc completions. It also ships a deterministic, offline security screener (secrets/API keys, inline XSS, cloud-metadata/RFC1918 SSRF detection) with optional Decide v1 policy classification, and automatic redaction of sensitive fields (password, api_key, token, secret, IBAN, credit card, SSN…) before any document data leaves the site. Every endpoint enforces Frappe RBAC; zero wildcard hooks, zero core DocType overrides, zero extra Python dependencies.
+
+- **Why it helps:** The zero-retention promise is the selling point for clients who will not let ERP data near an AI — support tickets, contracts and audits can be analysed in Desk without the data being stored or trained on. The offline secret/SSRF screener is a free security win on any site, and the redaction rules mean a consultant can demo AI on real client data without leaking credentials.
+
+- **Note:** MIT, created 10 Dec 2026, 0 stars, several commits today — brand-new but complete: real app code, tests, CI, thorough README. Needs a Nodecode API key from nodecode.ai (pricing not stated — check before quoting a client). Test on a dev bench first.
+
+- **GitHub:** https://github.com/nodecode-ai/frappe_nodecode
+
+- **Install:** `bench get-app https://github.com/nodecode-ai/frappe_nodecode` then `bench --site your-site install-app frappe_nodecode`
+
+- **Source:** https://github.com/nodecode-ai/frappe_nodecode
+
+### Frappe API Contract (frappe_api_contract) — generate OpenAPI specs + TypeScript declarations from your Frappe APIs
+
+- **What:** A developer tool (`frappe_api_contract`) that generates an **OpenAPI 3 specification from the whitelisted Frappe methods you select**, plus optional **TypeScript declarations** for the frontend that consumes them. It adds two bench commands and a read-only `/swagger` page, with no DocTypes, no database tables, no scheduled jobs and no runtime hooks — nothing is generated at install, migrate or startup; a contract is produced only when a developer runs a command or a CI job does. It covers API discovery, schema generation, contract validation and CI integration.
+
+- **Why it helps:** Any custom frontend, mobile app or integration against ERPNext starts with "what does the API look like?" — this generates the answer from the code itself, and the TypeScript declarations keep the frontend in sync. It is the missing piece for the React/PWA and Flutter work clients keep asking for, and the `/swagger` page gives a client a browsable API without extra tooling.
+
+- **Note:** GPL-3.0, created 10 Dec 2026, 0 stars — brand-new, several commits today, real code with tests and docs. Developer tool only (no end-user features); installs from the `develop` branch. Test on a dev bench first.
+
+- **GitHub:** https://github.com/dgitau-icrc/frappe_api_contract
+
+- **Install:** `bench get-app https://github.com/dgitau-icrc/frappe_api_contract --branch develop` then `bench --site your-site install-app frappe_api_contract`
+
+- **Source:** https://github.com/dgitau-icrc/frappe_api_contract
+
+### Floating Raven (raven_chat) — a floating Raven chat drawer on any Desk page
+
+- **What:** A small Frappe app (`raven_chat`, v16) that brings back the old Frappe Chat launcher: a floating drawer for the Raven account you already use, so you can answer a coworker mid-form and get back to the form without losing your place. Direct messages and instant, clickable notifications arrive from any ERPNext Desk page, even when the chat drawer is closed; Alt+R opens the drawer. Ships with a demo GIF and screenshots in the README.
+
+- **Why it helps:** Teams that live in Raven lose time switching away from forms to check messages — this keeps the chat one click away without leaving the record you are working on. It is a tiny quality-of-life add-on to bundle into any Raven rollout, and the demo GIF makes it an easy sell in a walkthrough.
+
+- **Note:** MIT, created 10 Dec 2026, 2 stars — brand-new, real app code, several commits today. Needs Raven installed (it is a drawer for your Raven account, not a chat system on its own). Test on a dev bench first.
+
+- **GitHub:** https://github.com/Amankumar022001/Floating_Raven
+
+- **Install:** `bench get-app https://github.com/Amankumar022001/Floating_Raven` then `bench --site your-site install-app raven_chat`
+
+- **Source:** https://github.com/Amankumar022001/Floating_Raven
+
+### Pibigmao (pibigmao) — maintenance management (GMAO) for HVAC, with AI and IoT
+
+- **What:** A Frappe app (`pibigmao`, v15) for maintenance management — GMAO (the French CMMS term) for HVAC, with AI and IoT angles — from Mobilytics AIoT. It ships modules for GMAO, GMAO Settings and Mobilytics AIoT, with fixtures, translations, doctypes and a www folder; the repo is actively committed today (fixtures, custom fields, print formats).
+
+- **Why it helps:** Maintenance is a real ERPNext gap for facility and HVAC clients: work orders, preventive schedules and asset history live in spreadsheets. A maintenance app that plugs into ERPNext assets and stock is a concrete add-on for any building-services or facilities client, and it pairs with the morning's Package Desk for a full facility-management pitch.
+
+- **Note:** MIT, created 10 Dec 2026, 0 stars — brand-new, real app structure, but the README is only two lines ("GMAO HVAC with AI and IoT") and much of the repo history is in Spanish, so what each DocType does is not documented yet. Installs from the `v15` branch. Inspect the doctypes on a dev bench before offering it to a client.
+
+- **GitHub:** https://github.com/pibico/pibigmao
+
+- **Install:** `bench get-app https://github.com/pibico/pibigmao --branch v15` then `bench --site your-site install-app pibigmao`
+
+- **Source:** https://github.com/pibico/pibigmao
+
+### Library Management (library_management) — a basic library app for Frappe
+
+- **What:** A Frappe app (`library_management`) that adds library management to a site — an Article DocType with form layout, form settings and permissions so far, installed from the `develop` branch with standard bench install instructions.
+
+- **Why it helps:** Schools, colleges and training institutes running ERPNext/Education keep asking for a simple library register (books in, books out) without the weight of a full Education setup — this is the seed of that, and a small add-on to offer an education client.
+
+- **Note:** MIT, created 9 Dec 2026, 0 stars — very early: only the Article DocType exists so far (3 commits), no issue/return flow yet. Watch it, don't quote it. Test on a dev bench first.
+
+- **GitHub:** https://github.com/ksudip17/library_management_frappe
+
+- **Install:** `bench get-app https://github.com/ksudip17/library_management_frappe --branch develop` then `bench --site your-site install-app library_management`
+
+- **Source:** https://github.com/ksudip17/library_management_frappe
+
+### NextHR Philippines (nexthrph) — Philippine HR and payroll configuration package for HRMS
+
+- **What:** A configuration package (`nexthrph`) for Frappe HR / HRMS payroll in the Philippines. It loads master data and draft salary structures from a Philippine HR and payroll configuration design (council decisions dated 10 Dec 2026), with fixture builders, company scoping and gap checks. It does **not** calculate statutory pesos — rates, ceilings and brackets are records an implementer fills from the official tables named on each record — and it is not installed on a live site by the repository itself.
+
+- **Why it helps:** A Philippine client (or a Pakistani firm with a PH team) gets the HRMS payroll skeleton pre-built instead of starting from blank masters — the draft salary structures and master data are the tedious part, and this ships them. It is a localisation starting point, not a finished payroll.
+
+- **Note:** Created 10 Dec 2026, 0 stars, 2 commits — brand-new; licence not declared on GitHub (a license.txt file is present). Philippines only, configuration package only — no statutory calculations. Test on a dev bench first.
+
+- **GitHub:** https://github.com/agilasoft/nexthrph
+
+- **Install:** `bench get-app https://github.com/agilasoft/nexthrph` then `bench --site your-site install-app nexthrph`
+
+- **Source:** https://github.com/agilasoft/nexthrph
+
 ## 2026-12-09
 
 ### BOTS4.me Connect (bots4me_connect) — guided setup page connecting ERPNext to BOTS4.me (email orders in, payment reminders out)

@@ -29,7 +29,7 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
-- [2026-12-10](updates/2026-12-10.md) — No new releases; one new app: Package Desk (Frappe 15 app for the security-guard parcel desk — receive, search, collect with signature, WhatsApp notices via WAHA). Frappe Gems 4,323 apps, ERPNext 42,018 stars.
+- [2026-12-10](updates/2026-12-10.md) — No new releases; one new app in the morning: Package Desk (Frappe 15 app for the security-guard parcel desk — receive, search, collect with signature, WhatsApp notices via WAHA). Evening: Frappe Blog — $5/month Frappe Cloud plan closed to new customers (existing sites keep it); seven new apps: Q Agent (permission-aware AI chat in Desk), Nodecode AI (zero-retention AI workbench + security screening), Frappe API Contract (OpenAPI + TypeScript from Frappe APIs), Floating Raven (floating Raven chat drawer), Pibigmao (maintenance/GMAO for HVAC), Library Management, NextHR Philippines. Frappe Gems 4,323 apps, ERPNext 42,039 stars.
 
 - [2026-12-09](updates/2026-12-09.md) — Morning: no new releases; one new app: BOTS4.me Connect (guided setup page connecting ERPNext to BOTS4.me — Mail2ERP email orders/RFQs into ERPNext, AutoCASH overdue payment reminders). Evening: ERPNext v16.63.0 + v15.129.0 (breaking change: Financial Report Template custom API rows need registered methods), Framework v16.65.0, CRM v16.8.0, Insights v3.51.2; five new apps: StageSafe (safe staging restores), Lifegence Scanner (Vision AI document scanning), Supplier Portal, My Alerts, Sales Esign; Frappe Gems 4,320 apps, ERPNext 42,013 stars.
 
