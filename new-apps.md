@@ -33,6 +33,33 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Source:** https://github.com/Virus-0000/meetflow-backend
 
 
+### Telegram Approvals & Alerts (telegram_approvals_alerts) — approve POs, leave and expenses from Telegram
+
+- **What:** A Frappe/ERPNext app that bridges ERPNext (Purchase Orders, Sales Invoices, Payment Entries) and HRMS (Leave Applications, Expense Claims) with the Telegram Bot API. Approvers get a Telegram message with inline **Approve / Reject** buttons — the decision lands back in ERPNext with an audit comment. Also sends a scheduled daily business summary (20:00) and overdue Sales Invoice reminders (09:00), enforces role/permission checks plus Telegram User Mapping, blocks duplicate clicks and replayed callbacks, and keeps a full audit trail with secrets masked. A Mock Telegram API Mode lets you test everything without a real bot token.
+- **Why it helps:** Managers live on Telegram, not in ERPNext — approvals sitting in inboxes for days is the most common client complaint about ERP workflows. Approve-from-Telegram removes that friction, and the daily summary + overdue-invoice reminders are two more automations clients ask for by name.
+- **Note:** No licence declared yet — confirm with the author before client work. Created 11 Dec 2026, 0 stars — brand-new but substantial: real app code, Docker test setup (ERPNext v15 + HRMS), pytest suite, thorough docs. README is Docker-first; the app itself installs with `bench get-app`. Test on a dev bench in Mock Mode first.
+- **GitHub:** https://github.com/AJFRISNA1219/telegram_approvals_alerts
+- **Install:** `bench get-app https://github.com/AJFRISNA1219/telegram_approvals_alerts` then `bench --site your-site install-app telegram_approvals_alerts`
+- **Source:** https://github.com/AJFRISNA1219/telegram_approvals_alerts
+
+### ERPilot (erpilot) — free AI copilot for ERPNext: ask questions, flag anomalies, draft docs
+
+- **What:** A free, self-hostable AI copilot for ERPNext — a standalone Python tool (not a bench app) that connects over the REST API. Ask plain-language questions ("what's overdue?", "which SKUs are running low?") and get real answers computed from your data. Scans for anomalies (overdue receivables, low stock, thin/negative margins, duplicate invoices) with severity, drafts payment-reminder emails and reorder lists, and turns a plain-text order email into a structured Sales Order proposal. **Read-only by default** — writes need explicit opt-in plus confirmation, and the write path is only a stub in v1. Runs with zero API keys in mock mode; optional Claude routing.
+- **Why it helps:** "Can AI answer questions from our ERP data?" is the demo every client now asks for — ERPilot shows it in ten seconds with no keys and no install. The anomaly scan finds real money (duplicate invoices, below-cost SKUs, 90-day overdue receivables), and drafted payment reminders turn into billable follow-up work.
+- **Note:** MIT, created 11 Dec 2026, 0 stars — brand-new but real: working CLI, test suite, captured demo transcript, docs. Not a `bench get-app` app — clone and run from Python 3.9+; ERPNext connection is read-only GET requests only.
+- **GitHub:** https://github.com/DM-WebSoft-LLP/erpilot
+- **Install:** `git clone https://github.com/DM-WebSoft-LLP/erpilot && cd erpilot && python3 -m erpilot demo` (then set `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET` to connect a real site)
+- **Source:** https://github.com/DM-WebSoft-LLP/erpilot
+
+### HR Requests (hr_requests) — overtime and work-from-home requests for HRMS
+
+- **What:** A Frappe app for **Overtime Requests** and **Work From Home Requests** in ERPNext / HRMS v15. Both follow the same flow: Draft → Pending Manager (approver from the employee's Reports To) → Approved/Rejected, escalating to Pending HR after a configurable number of days. Nobody can approve their own request; after sending, only HR can change what the manager is approving. Overtime hours computed from From/To times (overnight handled), Day Type from the Holiday List, overtime must fall outside the shift. On approval, WFH days are marked Work From Home in Attendance (cancelling undoes it). Ships an Overtime Summary report, HR Requests Settings (max hours, max WFH days/month, escalation), and a test suite.
+- **Why it helps:** Overtime and WFH requests are the two HR workflows every company with shifts asks for and HRMS does not ship — clients track them in WhatsApp and spreadsheets today. A small, clean, well-tested add-on to bundle into every HRMS implementation.
+- **Note:** MIT, created 11 Dec 2026, 0 stars — brand-new but thorough: full README, workflows on install, GitHub Actions tests, Arabic translations. Written for Frappe/ERPNext/HRMS **v15** — check v16 compatibility on a dev bench first. Approving overtime only records it; it does not change Attendance or salary.
+- **GitHub:** https://github.com/AbdulrahmanAloqayli-nss/hr_requests
+- **Install:** `bench get-app https://github.com/AbdulrahmanAloqayli-nss/hr_requests` then `bench --site your-site install-app hr_requests` (needs HRMS on the site)
+- **Source:** https://github.com/AbdulrahmanAloqayli-nss/hr_requests
+
 ## 2026-12-10
 
 ### Package Desk (package_desk) — the guard-room parcel desk: receive, search, collect, WhatsApp the resident
