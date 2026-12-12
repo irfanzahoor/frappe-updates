@@ -2,6 +2,22 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-12
+
+### Frappe Agent Guard (frappe_agent_guard) — scope, log and approve what AI agents do in ERPNext
+
+- **What:** A governance layer over Frappe v16's built-in MCP server. Register an Agent Profile for the user an AI agent signs in as, then set per-DocType policy (read/create/write/submit/cancel/delete = Allow / Require Approval / Deny). Modes: Enforce, Monitor (log everything, block nothing), Disabled. Immutable Agent Action Log with field diffs; Require-Approval actions are stopped and captured as Agent Action Requests for a reviewer in Desk, then run server-side on approval. Hooks standard document events — no MCP patching, provider-agnostic, no AI key needed.
+
+- **Why it helps:** Answers the client objection to AI in ERP — "what stops it submitting a wrong payment?" Monitor first, then Enforce with approvals on sensitive submits. Makes AI-agent demos sellable as a controlled, auditable feature.
+
+- **Note:** MIT, created 12 Dec 2026, 0 stars, 4 commits — brand-new but complete README with install + quick-start. Test on a dev bench in Monitor mode first.
+
+- **GitHub:** https://github.com/0xsarfo/frappe-agent-guard
+
+- **Install:** `bench get-app https://github.com/0xsarfo/frappe-agent-guard` then `bench --site your-site install-app frappe_agent_guard`
+
+- **Source:** https://github.com/0xsarfo/frappe-agent-guard
+
 ## 2026-12-11
 
 ### ProcuraNest (procuranest) — supplier portal with sealed bidding for ERPNext v16

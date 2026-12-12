@@ -29,6 +29,8 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-12](updates/2026-12-12.md) — Quiet morning: no new releases (ERPNext v16.63.0, Framework v16.65.0 latest); one new app: Frappe Agent Guard (scope, log and approve what AI agents do in ERPNext over the built-in MCP server — Monitor/Enforce modes, per-DocType Allow/Require Approval/Deny, immutable action log); forum: Oil & Gas functional consultant and Tally Migration / UAE VAT hiring threads active.
+
 - [2026-12-11](updates/2026-12-11.md) — No new releases; **security alert: active attack campaign on self-hosted ERPNext/Frappe** (30+ sites, suspicious Administrator login, malicious Server Scripts, XMRig miner — checks inside); two new apps: ProcuraNest (supplier portal with sealed bidding for ERPNext v16) and MeetFlow (real-time video conferencing on Frappe + LiveKit); forum: TallyPrime-to-ERPNext live-sync question, Frappeverse 2027 in Bangalore announced. ERPNext 42,060 stars.
 
 - [2026-12-10](updates/2026-12-10.md) — No new releases; one new app in the morning: Package Desk (Frappe 15 app for the security-guard parcel desk — receive, search, collect with signature, WhatsApp notices via WAHA). Evening: Frappe Blog — $5/month Frappe Cloud plan closed to new customers (existing sites keep it); seven new apps: Q Agent (permission-aware AI chat in Desk), Nodecode AI (zero-retention AI workbench + security screening), Frappe API Contract (OpenAPI + TypeScript from Frappe APIs), Floating Raven (floating Raven chat drawer), Pibigmao (maintenance/GMAO for HVAC), Library Management, NextHR Philippines. Frappe Gems 4,323 apps, ERPNext 42,039 stars.
