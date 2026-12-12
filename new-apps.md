@@ -18,6 +18,24 @@ Every new app found during daily research, in one place. Only apps that can actu
 
 - **Source:** https://github.com/0xsarfo/frappe-agent-guard
 
+### Vormela Fleet (vormela_fleet) — car rental and fleet management for ERPNext v16
+
+- **What:** Runs a car rental business or a company's own vehicles inside ERPNext v16 (16.61+, MariaDB): reservations with day/week/month price lists become rental contracts, handover/return inspections (odometer, fuel, damage), rental invoices as standard Sales Invoices, security deposits as standard Payment Entries, and one allocation ledger under locks so the same car cannot be double-booked. Also workshop/maintenance, fuel and operating costs, corporate vehicle assignment, document-expiry tracking, utilization/revenue/profitability reports, print formats and removable demo data. No GPS, booking website or customer portal.
+- **Why it helps:** Rent-a-car and corporate-fleet clients have no rental desk in stock ERPNext — this MIT vertical turns that into a fixed-price implementation offer instead of a from-scratch build.
+- **Note:** MIT, created 12 Dec 2026, 0 stars — brand-new but substantial (screenshots, manual, CI, demo data); README asks for Python 3.14. Test on a dev bench first.
+- **GitHub:** https://github.com/VORMELA-CORE/vormela_fleet
+- **Install:** `bench get-app https://github.com/VORMELA-CORE/vormela_fleet --branch version-16` then `bench --site <site> install-app vormela_fleet`
+- **Source:** https://github.com/VORMELA-CORE/vormela_fleet
+
+### Japan Banking (japan_banking) — Zengin bank transfers and deposit reconciliation for ERPNext
+
+- **What:** Japanese banking for ERPNext v16: Zengin-format transfer files (general/salary/bonus, 120-byte Shift_JIS), payment runs grouping unpaid Purchase Invoices by supplier into transfer data + draft Payment Entries, and deposit reconciliation from Bank Statement Import matching payer kana name + amount to open Sales Invoices, including sender-deducted transfer fees. Separate from the author's japan_compliance app.
+- **Why it helps:** Bank transfers and deposit reconciliation are the daily pain in Japanese accounting — a ready package for any Japan-facing ERPNext work instead of custom-building the Zengin format.
+- **Note:** GPL-3.0, created 12 Dec 2026, 0 stars — brand-new, README in Japanese, region-specific (Japan only); tests need japan_compliance masters. Verify transfer files before sending to a bank.
+- **GitHub:** https://github.com/lifegence/japan_banking
+- **Install:** `bench get-app https://github.com/lifegence/japan_banking` then `bench --site <site> install-app japan_banking`
+- **Source:** https://github.com/lifegence/japan_banking
+
 ## 2026-12-11
 
 ### ProcuraNest (procuranest) — supplier portal with sealed bidding for ERPNext v16
