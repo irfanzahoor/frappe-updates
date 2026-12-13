@@ -29,6 +29,8 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-13](updates/2026-12-13.md) — Quiet Sunday: no new releases (ERPNext v16.63.0, Framework v16.65.0 latest); four new apps overnight: frappe-sec-audit (read-only security/RBAC auditor with scorecard PDF — timely after the attack campaign), frappe-rtl-shield (Urdu/Arabic RTL fixes for Desk), Caffyne Connect (AI assistant acting with your own permissions), Helcim Integration (card-present POS payments, Canada/US); forum: SaaS Platform Architect (ERPNext/Nextcloud/Azure) role active.
+
 - [2026-12-12](updates/2026-12-12.md) — Quiet morning: no new releases (ERPNext v16.63.0, Framework v16.65.0 latest); one new app: Frappe Agent Guard (scope, log and approve what AI agents do in ERPNext over the built-in MCP server — Monitor/Enforce modes, per-DocType Allow/Require Approval/Deny, immutable action log); forum: Oil & Gas functional consultant and Tally Migration / UAE VAT hiring threads active.
 
 - [2026-12-11](updates/2026-12-11.md) — No new releases; **security alert: active attack campaign on self-hosted ERPNext/Frappe** (30+ sites, suspicious Administrator login, malicious Server Scripts, XMRig miner — checks inside); two new apps: ProcuraNest (supplier portal with sealed bidding for ERPNext v16) and MeetFlow (real-time video conferencing on Frappe + LiveKit); forum: TallyPrime-to-ERPNext live-sync question, Frappeverse 2027 in Bangalore announced. ERPNext 42,060 stars.

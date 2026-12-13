@@ -2,6 +2,44 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-13
+
+## frappe-sec-audit(frappe_sec_audit) — read-only security, RBAC and database-health auditor
+
+- **What:** A read-only auditor for ERPNext & Frappe v15/v16 with an in-Desk HTML executive security scorecard, a printable board PDF report, and an optional `bench` CLI runner. 24 read-only controls across 6 domains, including filesystem & secrets (`site_config.json` permissions, `developer_mode`, `allow_tests`, leaked `.sql`/`.env` files in public files), network & services (MariaDB/Redis binding, HTTPS host_name, wildcard CORS), and API & credentials (Administrator API-key misuse, System Manager sprawl).
+- **Why it helps:** After the 10–11 Dec attack campaign on self-hosted sites, every NexTash client site needs exactly this check — and a scorecard PDF is something you can hand to a client as a paid security-review deliverable instead of a verbal "we checked". Read-only means it is safe to run on production.
+- **Note:** MIT, created 12 Dec 2026 (17:23 UTC), 0 stars — brand-new, but real app code (41 files, hooks, engine checks, MARKETPLACE.md). Test on a dev bench first, then run read-only on a client site.
+- **GitHub:** https://github.com/maxfuzion/frappe-sec-audit
+- **Install:** `bench get-app https://github.com/maxfuzion/frappe-sec-audit` then `bench --site <site> install-app frappe_sec_audit`
+- **Source:** https://github.com/maxfuzion/frappe-sec-audit
+
+## frappe-rtl-shield (frappe_rtl_shield) — Urdu/Arabic RTL hygiene for Desk
+
+- **What:** A scoped Urdu (`ur`) & Arabic (`ar`) RTL utility for Frappe & ERPNext v15/v16. It fixes Desk RTL grid alignment, LTR technical-field inversion (phone numbers, emails, invoice codes, IBANs, currency figures flipping in RTL), breadcrumb/sidebar mirroring, print-format alignment, and Urdu/Arabic label clipping — in five independently toggleable layers, without touching English/LTR sessions and without overriding core Desk templates.
+- **Why it helps:** Urdu/Arabic clients are a real NexTash market (Pakistan + Gulf), and RTL breakage — especially phone/IBAN/invoice numbers rendering backwards — is the kind of polish issue that makes a client call ERPNext "not ready for Urdu". This is a ready MIT fix to bundle into any Urdu/Arabic rollout instead of writing CSS overrides per project.
+- **Note:** MIT, created 12 Dec 2026 (17:24 UTC), 0 stars — brand-new, real app code (40 files). Test with an Urdu user on a dev bench and check print formats before client use.
+- **GitHub:** https://github.com/maxfuzion/frappe-rtl-shield
+- **Install:** `bench get-app https://github.com/maxfuzion/frappe-rtl-shield` then `bench --site <site> install-app frappe_rtl_shield`
+- **Source:** https://github.com/maxfuzion/frappe-rtl-shield
+
+## Caffyne Connect (caffyne_connect) — run ERPNext through an AI assistant, as yourself
+
+- **What:** Links a Frappe / ERPNext site to Caffyne (app.caffyne.ai) so staff can ask questions about their data, prepare and change records, send emails and set up routines through Caffyne — always acting as the signed-in person, with that person's own site permissions. Installed once per site; a System Manager connects it from the app's Caffyne page by signing in or with a connection code, no command line needed, on Frappe Cloud or self-hosted. Also documents Docker (frappe_docker) installs.
+- **Why it helps:** Another entry in this month's wave of AI-inside-ERPNext apps (Q Agent, ERPilot, Agent Guard), but with the permission model front and centre — "acts as you, with your permissions" is the right answer to the usual client objection. Worth comparing against Agent Guard's approval flow when pitching AI to a client.
+- **Note:** AGPL-3.0, created 12 Dec 2026 (20:45 UTC), 0 stars — brand-new, substantial (127 files, changelog, code-check). It depends on the external Caffyne service; check data handling/pricing before client use.
+- **GitHub:** https://github.com/caffyne-ai/caffyne-connect
+- **Install:** `bench get-app https://github.com/caffyne-ai/caffyne-connect` then `bench --site <site> install-app caffyne_connect`
+- **Source:** https://github.com/caffyne-ai/caffyne-connect
+
+## Helcim Integration (helcim_integration) — card-present POS payments for ERPNext v16
+
+- **What:** Card-present payments for ERPNext v16 Point of Sale using Helcim's Payment Hardware API (Smart Terminal / Card Reader Gen 3). Depends only on Frappe and ERPNext; each till is a Helcim Terminal row linked to a standard POS Profile. The cashier rings the sale in standard Desk POS, enters cash/other modes as usual, presses **Charge on Helcim**, the reader prompts for tap/chip/PIN, and on approval the payment row is filled with the amount and Helcim transactionId as `reference_no`. A decline/cancel/timeout leaves the invoice as a draft. Version 0.1.0; first store currency CAD.
+- **Why it helps:** Retail clients keep asking for tap-to-pay at the till inside ERPNext POS, not a separate card machine reconciled by hand. Helcim serves Canada/US, so this is for North-American clients or as a reference implementation for building a local (Pakistan/Gulf) terminal integration the same way.
+- **Note:** MIT, created 12 Dec 2026 (20:49 UTC), 0 stars — brand-new v0.1.0, real app code with tests (73 files). Needs Helcim hardware/account to test end to end.
+- **GitHub:** https://github.com/LeoKogan/helcim_integration
+- **Install:** `bench get-app https://github.com/LeoKogan/helcim_integration` then `bench --site <site> install-app helcim_integration`
+- **Source:** https://github.com/LeoKogan/helcim_integration
+
 ## 2026-12-12
 
 ### Frappe Agent Guard (frappe_agent_guard) — scope, log and approve what AI agents do in ERPNext
