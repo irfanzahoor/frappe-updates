@@ -40,6 +40,51 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/LeoKogan/helcim_integration` then `bench --site <site> install-app helcim_integration`
 - **Source:** https://github.com/LeoKogan/helcim_integration
 
+## Green E-Invoicing FBR (green_einvoicing_fbr) — Pakistan FBR / PRAL digital invoicing
+
+- **What:** FBR / PRAL Digital Invoicing (DI API v1.12) for ERPNext v15 & v16 Sales and POS Invoices: Valid / Invalid / Failed status, FBR invoice number and QR code, Sandbox / Production / Offline Test (built-in simulator, no IRIS account needed to test), automatic send on submit or manual/bulk send, auto-retry every 10 minutes, returns sent as Debit Note with the original FBR number, and a Valid invoice is never sent twice. Native-first mapping (Tax ID = NTN/CNIC, Customs Tariff Number = HS Code, Address State = Province), live FBR buyer-registration / UOM / HS-code sync, and a full Pakistan tax structure auto-created per company (18% / 17% output, Further Tax 4%, Extra Tax 3%, FED, withholding, provincial PRA 16% / SRB 15% / KPRA 15% / BRA 15% / ICT 15%, Advance Income Tax 236G/236H) with FBR reports and print formats.
+- **Why it helps:** FBR digital invoicing is now a make-or-break requirement for Pakistani ERPNext clients, and this is a free MIT app covering Sales + POS, offline retry at the till, and the whole Pakistan tax template set — exactly what NexTash would otherwise build per client. The Offline Test simulator means it can be demoed and tested before a client has IRIS credentials.
+- **Note:** MIT, created 13 Dec 2026 (10:25 UTC), 0 stars — brand-new but substantial (87 files, changelog). Test in Offline Test / Sandbox on a dev bench first; never point an untested build at Production FBR.
+- **GitHub:** https://github.com/greendigitize/green_einvoicing_fbr
+- **Install:** `bench get-app https://github.com/greendigitize/green_einvoicing_fbr` then `bench --site <site> install-app green_einvoicing_fbr`
+- **Source:** https://github.com/greendigitize/green_einvoicing_fbr
+
+## Green Expense (green_expense) — native-style expense management for ERPNext
+
+- **What:** Simple expense recording for ERPNext v15 & v16, by the same Green Digitize author: Expense Entry (one line or hundreds) with a separate Expense Vendor list (does not mix with Supplier), Expense Heads auto-linked to (or auto-created in) the Chart of Accounts, monthly budget per head, tax for any country via native Purchase Taxes templates (Add/Deduct, rate or fixed), duplicate bill-number warning, Paid From cash/bank with cheque/reference rules, auto Journal Entry, approval limit, bill photo option, Expense Voucher print and a live native-style workspace. Works alongside HRMS Employee Expense Claims.
+- **Why it helps:** Rent, utilities, fuel and bank charges are the expenses clients currently track in Excel because HRMS claims are employee-only. This fills that gap with native posting to the books, so month-end stops depending on a spreadsheet.
+- **Note:** MIT, created 13 Dec 2026 (14:30 UTC), 0 stars — brand-new (96 files). Test posting, tax and approval flow on a dev bench first.
+- **GitHub:** https://github.com/greendigitize/green_expense
+- **Install:** `bench get-app https://github.com/greendigitize/green_expense` then `bench --site <site> install-app green_expense`
+- **Source:** https://github.com/greendigitize/green_expense
+
+## Next FCM (next_fcm) — Firebase push notifications from ERPNext
+
+- **What:** Mobile push notifications through Firebase Cloud Messaging (FCM HTTP v1) for Frappe / ERPNext v14, v15 and v16. Multiple Firebase projects (service-account JSON validated and stored encrypted), device registry with multi-device per user and dynamic linking to any DocType (Customer, Driver, Employee, Supplier), unified targeting (users, roles, customer groups, specific devices, all devices, topics) with token deduplication, bilingual EN/AR content, rich images, silent/data-only push, deep-link routing, immediate / scheduled / recurring sends, DocType event rules, dry-run mode and automatic invalid-token cleanup.
+- **Why it helps:** Any client with a customer/driver/staff mobile app on ERPNext needs push, and building FCM plumbing (tokens, targeting, scheduling, cleanup) from scratch is days of work. This is a ready MIT base NexTash can bundle with mobile-app projects.
+- **Note:** MIT, created 13 Dec 2026 (09:52 UTC), 0 stars — brand-new (98 files, default branch `master`). Test with a Firebase test project and dry-run mode first; service-account keys are secrets, keep them out of repos.
+- **GitHub:** https://github.com/Abdulrhman-Khaled/next_fcm
+- **Install:** `bench get-app https://github.com/Abdulrhman-Khaled/next_fcm` then `bench --site <site> install-app next_fcm`
+- **Source:** https://github.com/Abdulrhman-Khaled/next_fcm
+
+## Frappe AI (frappe_ai) — AI Chat button inside Desk (Frappe v16)
+
+- **What:** Adds an AI Chat button to Desk on Frappe v16. It uses the signed-in Desk account to query standard and custom DocTypes, inspect records and permitted child tables, aggregate data, and run named Query and Script Reports; ERPNext and HRMS schemas/tools are discovered when installed, and personal HR tools use the Employee linked to the Desk account. Runs inside Bench (Frappe handles auth, CSRF, database access); Gemini is the default provider, key stored in site_config.
+- **Why it helps:** Another permission-aware in-Desk AI option to compare against Caffyne Connect (this morning) and Frappe Agent Guard (yesterday) when pitching AI to a client — this one is self-hosted inside Bench with your own provider key, no external SaaS connector.
+- **Note:** MIT, created 13 Dec 2026 (11:28 UTC), 0 stars — brand-new (132 files). README install mentions a `version-16` branch but only `main` exists on GitHub today, so install from `main` and test on a dev bench; check what data leaves the site to the AI provider before client use.
+- **GitHub:** https://github.com/abu-ferdous-shawon/Frappe_ai
+- **Install:** `bench get-app https://github.com/abu-ferdous-shawon/Frappe_ai` then `bench --site <site> install-app frappe_ai`
+- **Source:** https://github.com/abu-ferdous-shawon/Frappe_ai
+
+## ERPNext UI (erpnext_ui) — SKYDOTERP design-token theme engine for Desk v16
+
+- **What:** A design system and theme engine for Frappe/ERPNext v16 Desk: central design-token registry (`--ui-*` CSS variables), six restrained theme presets (four light, two dark), Light/Dark/Automatic appearance, per-user preferences with site-wide admin defaults, live preview before saving, and a layout layer (content cards, restyled sidebar with menu filter, page header, cleaner workspaces/forms/lists/reports) that changes presentation only — no business logic, permissions or workspace data touched. Tested by the author on Frappe 16.34 / ERPNext 16.35; other majors load but stay inactive.
+- **Why it helps:** A professional, consistent Desk look is often what makes a client demo feel "premium" versus stock ERPNext. A token-based theme with per-user choice is safer to offer than hand-written CSS overrides that break on upgrade.
+- **Note:** MIT, created 13 Dec 2026 (15:35 UTC), 0 stars — brand-new (398 files). README install mentions a `version-16` branch but only `main` exists today; build assets after get-app and test on staging at phone + desktop widths first.
+- **GitHub:** https://github.com/Anshum25/ERPNEXT-THEME
+- **Install:** `bench get-app https://github.com/Anshum25/ERPNEXT-THEME` then `bench build --app erpnext_ui` and `bench --site <site> install-app erpnext_ui`
+- **Source:** https://github.com/Anshum25/ERPNEXT-THEME
+
 ## 2026-12-12
 
 ### Frappe Agent Guard (frappe_agent_guard) — scope, log and approve what AI agents do in ERPNext
