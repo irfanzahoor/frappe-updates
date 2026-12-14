@@ -31,6 +31,34 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/techountant/dev_grab` then `bench --site <site> install-app dev_grab`
 - **Source:** https://github.com/techountant/dev_grab
 
+
+### UAE E-Invoicing for ERPNext (emirait_uae_einvoice) — Peppol PINT AE send + receive
+
+- **What:** Free MIT app by EmiraIT for UAE e-invoicing in the Peppol PINT AE format via an accredited service provider. Sends submitted Sales Invoices and credit notes (single, bulk, or auto on submit), free pre-send check naming missing fields, status with rejection reasons on every invoice (updated every 15 minutes), e-invoice PDF/compliance record, and received e-invoices arrive hourly as draft Purchase Invoices. UAE VAT category mapping per item/tax template. ERPNext v15/v16.
+- **Why it helps:** Completes the Gulf e-invoicing trio — Pakistan FBR + Saudi ZATCA + UAE Peppol, all MIT — for NexTash's Pakistan + Gulf market.
+- **Note:** MIT, created 14 Dec 2026, 1 star. Needs an EmiraIT API key (sandbox, then paid plan to go live) — app free, service not. Sandbox-test before promising compliance.
+- **GitHub:** https://github.com/emirait/uae-einvoice-erpnext
+- **Install:** `bench get-app https://github.com/emirait/uae-einvoice-erpnext` then `bench --site <site> install-app emirait_uae_einvoice`
+- **Source:** https://github.com/emirait/uae-einvoice-erpnext
+
+### DTK Finance (dtk_finance) — per-invoice VAT expense claims with clean GL lines
+
+- **What:** ERPNext / Frappe HR expense claims where each row is one invoice with its own VAT (15% default), attachment and supplier VAT number. Taxes table rebuilt on every save; one VAT GL line per invoice on Input VAT Account, each line remarked with the invoice description; project rows post to CWIP; GL Preview included. Works via Desk, HR mobile, REST API or Data Import.
+- **Why it helps:** Input-VAT recovery with per-invoice audit traceability for Saudi/UAE clients — a concrete HRMS add-on.
+- **Note:** MIT, created 14 Dec 2026, 0 stars; author-tested on v15 (needs ERPNext + HRMS v15), v16 not yet claimed.
+- **GitHub:** https://github.com/t1nk333r/dtk_finance
+- **Install:** `bench get-app https://github.com/t1nk333r/dtk_finance` then `bench --site <site> install-app dtk_finance`
+- **Source:** https://github.com/t1nk333r/dtk_finance
+
+### Travel Reimbursement (travel_reimbursement) — local conveyance claims for HRMS
+
+- **What:** Employees claim mileage (car/two-wheeler) and actual fares (metro, rail, bus, auto, rickshaw, taxi, toll, parking); manager + Finance approval; reimbursement via standard ERPNext/HRMS documents. Per-km rates are effective-dated data with company/department overrides. No core files modified.
+- **Why it helps:** Conveyance claims are a near-universal Pakistan/Gulf HR ask; policy changes need no code.
+- **Note:** MIT (placeholder copyright in license), created 14 Dec 2026, 0 stars — evaluate on a dev bench first.
+- **GitHub:** https://github.com/Yaiphalemba/travel_reimbursement
+- **Install:** `bench get-app https://github.com/Yaiphalemba/travel_reimbursement` then `bench --site <site> install-app travel_reimbursement`
+- **Source:** https://github.com/Yaiphalemba/travel_reimbursement
+
 ## 2026-12-13
 
 ## frappe-sec-audit(frappe_sec_audit) — read-only security, RBAC and database-health auditor
