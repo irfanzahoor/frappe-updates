@@ -31,6 +31,42 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/lifegence/japan_workplace` then `bench --site <site> install-app japan_workplace`
 - **Source:** https://github.com/lifegence/japan_workplace
 
+## EasyPost Shipping (easypost_shipping) — carrier rates, labels and tracking in ERPNext via EasyPost
+
+- **What:** ERPNext v16 app by UnifyXperts (same author as this morning's Shopify Integration). Make a Shipment from a Delivery Note, fetch all your EasyPost carrier rates in one table, pick one and the app buys the label and writes carrier + tracking number back to the Delivery Notes; one PDF with a label page per parcel (4x6, 4x8 or 8.5x11), refunds, signed tracking webhook (updates within a minute, daily otherwise), Completed status when all parcels are delivered, tracking emails, shipping estimates on Quotation/Sales Order, customer shipping accounts and markup on shipping charges — each option off until enabled in EasyPost Settings.
+- **Why it helps:** US-facing ERPNext sellers live on carrier labels; this pairs with the morning's Shopify app into one "store to doorstep" offer — orders in, labels out, tracking back to the customer, all inside ERPNext.
+- **Note:** GPL-3.0, created 15 Dec 2026 (06:39 UTC), 0 stars — brand-new but substantial (CI, wiki user guide). Use either this or frappe/erpnext-shipping on a site, not both — it replaces Shipment Tracking Status options with EasyPost statuses. Needs an EasyPost account; test label purchase in EasyPost test mode first.
+- **GitHub:** https://github.com/UnifyXperts/EasyPost_Shipping
+- **Install:** `bench get-app https://github.com/UnifyXperts/EasyPost_Shipping --branch version-16` then `bench --site <site> install-app easypost_shipping`
+- **Source:** https://github.com/UnifyXperts/EasyPost_Shipping
+
+### Approval Matrix (approval_matrix) — amount-based, multi-level approvals for ERPNext
+
+- **What:** MIT app for Frappe/ERPNext v16: approval rules by amount, company and department for any submittable document (Purchase Orders, invoices, payments, Journal Entries, Expense Claims, custom DocTypes) — submit is blocked until the required levels approve. Approvals are tied to content: change the amount, party, bank account or items (even a same-total swap like 1×100 → 2×50) and the approval no longer counts. Separation of duties (creators cannot approve their own documents, even via a stand-in), dated stand-ins for leave, notifications/reminders, full audit trail on the document timeline, a Pending Approvals report, and English + Arabic (RTL) UI.
+- **Why it helps:** "PO above X needs manager, above Y needs finance too" is one of the most common ERPNext customisation asks, and stock Workflow makes it a state/transition maze. This turns it into rules a finance manager can read and change — a ready answer for Gulf/Arabic and Pakistani clients alike.
+- **Note:** MIT, created 15 Dec 2026 (11:23 UTC), 0 stars — brand-new, with CI, screenshots and a demo-data command for dev sites. Reminders need the scheduler; emails need a default outgoing account. Test the blocked-submit path on staging before enabling on live documents.
+- **GitHub:** https://github.com/Mernakhalil/approval_matrix
+- **Install:** `bench get-app https://github.com/Mernakhalil/approval_matrix` then `bench --site <site> install-app approval_matrix`
+- **Source:** https://github.com/Mernakhalil/approval_matrix
+
+### Go-Live Migration Checker (migration_checker) — rehearse an ERPNext data migration before go-live
+
+- **What:** MIT app for Frappe/ERPNext v16 that treats opening-data migration as one unit: seven Excel files (customers, suppliers, items, unpaid sales/purchase invoices, opening stock, trial balance) with auto-matched English/Arabic headings. Check Files lists mistakes with row numbers without touching data; Rehearse really imports everything, compares every balance line-by-line with the old system (receivables/payables/stock must equal the trial balance, Temporary Opening must end at zero), then undoes it; Import keeps the data only if it passes — all or nothing, and importing with a difference requires a written reason. Duplicate detection (including Arabic spelling variants), old-system codes keep working, and a printable sign-off sheet for finance/operations.
+- **Why it helps:** Opening balances are where go-lives quietly go wrong and surface weeks later. A rehearsal + sign-off sheet is exactly the artefact that makes a NexTash migration look professional and de-risks cut-over day.
+- **Note:** MIT, created 15 Dec 2026 (11:53 UTC), 0 stars — brand-new, with CI and sample data. Needs background workers; migration users need the Migration Manager role plus create permissions for the records imported. Rehearse on a staging copy first.
+- **GitHub:** https://github.com/Mernakhalil/migration_checker
+- **Install:** `bench get-app https://github.com/Mernakhalil/migration_checker` then `bench --site <site> install-app migration_checker`
+- **Source:** https://github.com/Mernakhalil/migration_checker
+
+### Espresso (frappe_espresso) — typed document helpers, type exporter and Semgrep rules for Frappe
+
+- **What:** MIT developer library by Gaia Family, open-sourced and announced on the Frappe Forum today (15 Dec). `espresso.get_doc(Note, name)` returns the Note controller class instead of an untyped Document, so mypy and the editor know every field; a type exporter writes field types and Select enums into controllers when a DocType is saved; Semgrep rules flag untyped document loaders and risky Frappe calls; `sendmail` logs every email as a Communication. Adds no DocTypes, so installing it changes no site data. Tested on Frappe 15 and 16 (MariaDB and Postgres), Python 3.11+.
+- **Why it helps:** Field-name typos and wrong-type assignments are a whole class of Frappe bugs that only fail at runtime. Typed helpers + lint rules catch them in the editor/CI — directly useful for NexTash custom apps and for Irfaan's own code quality story.
+- **Note:** MIT, repo created 20 Nov 2026, 7 stars, announced 15 Dec; status beta — until 1.0 a minor release can change the API (changelog lists changes). Pin the version (README installs `--branch v0.2.0`) and list it in `required_apps` with the org prefix.
+- **GitHub:** https://github.com/gaia-family/frappe_espresso
+- **Install:** `bench get-app https://github.com/gaia-family/frappe_espresso --branch v0.2.0` then `bench --site <site> install-app frappe_espresso`
+- **Source:** https://discuss.frappe.io/t/espresso-typed-document-helpers-a-type-exporter-and-semgrep-rules-for-frappe/166373
+
 ## 2026-12-14
 
 ### Commera (commera) — open-source storefront + merchant dashboard for ERPNext
