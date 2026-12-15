@@ -29,6 +29,8 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-15](updates/2026-12-15.md) — No new releases (ERPNext v16.63.0, Framework v16.65.0 latest); three new apps: Shopify Integration (Shopify orders into ERPNext v16 with exact sales tax for TaxJar, tracking/stock/payouts opt-in), Tremol Fiscalization (Kenya TIMS fiscal-device integration, MIT), Japan Workplace (ringi approvals, circulation, facility booking on Frappe v16); forum: variant-driven Template BOM for textile, Excel attachment preview limits in v16.
+
 - [2026-12-14](updates/2026-12-14.md) — No new releases (ERPNext v16.63.0, Framework v16.65.0 latest); weekly report 7–13 Dec out: 2 breaking changes in the pipeline (Portal removal, telemetry opt-in by default), report descriptions for 194/196 standard reports, BOM Creator manufacturing type, phone table-cards, RTL icon mirroring; three new apps: Commera (open-source ERPNext storefront + merchant dashboard, EN/AR RTL, Telr/Tabby/COD), Green E-Invoicing KSA (Saudi ZATCA Phase 1+2, catch-up from yesterday), Dev Grab (copy Desk element context for AI coding agents).
 
 - [2026-12-13](updates/2026-12-13.md) — Quiet Sunday: no new releases (ERPNext v16.63.0, Framework v16.65.0 latest); four new apps overnight: frappe-sec-audit (read-only security/RBAC auditor with scorecard PDF — timely after the attack campaign), frappe-rtl-shield (Urdu/Arabic RTL fixes for Desk), Caffyne Connect (AI assistant acting with your own permissions), Helcim Integration (card-present POS payments, Canada/US); forum: SaaS Platform Architect (ERPNext/Nextcloud/Azure) role active.

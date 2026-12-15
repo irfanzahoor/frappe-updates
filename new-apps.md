@@ -2,6 +2,35 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-15
+
+### Shopify Integration (shopify_integration) — Shopify orders in ERPNext with exact sales tax for TaxJar
+
+- **What:** ERPNext v16 app by UnifyXperts: each new Shopify order becomes a submitted Sales Order (exact Shopify tax copied, never recalculated), POS orders get Delivery Note/Sales Invoice with serial numbers; opt-in shipment tracking back to Shopify, Payment Entries, invoicing, payouts with Journal Entries, stock sync, order-edit amendments, auto-create missing records, and TaxJar handling with Frappe's TaxJar Integration app. Guided five-step store setup; GraphQL Admin API.
+- **Why it helps:** Shopify-to-ERPNext is a top integration ask and tax mismatch is the usual failure — exact-tax copy plus opt-in features is a credible fixed-price offer for US-facing Shopify clients.
+- **Note:** GPL-3.0, created 14 Dec 2026, 0 stars — brand-new but substantial (CI, wiki). Needs v16, Python 3.14, scheduler, Shopify Admin API token. Test on a dev store first.
+- **GitHub:** https://github.com/UnifyXperts/Shopify_Integration
+- **Install:** `bench get-app https://github.com/UnifyXperts/Shopify_Integration --branch version-16` then `bench --site <site> install-app shopify_integration`
+- **Source:** https://github.com/UnifyXperts/Shopify_Integration
+
+### Tremol Fiscalization (tremol_fiscalization) — Tremol TIMS fiscal-device integration for ERPNext v16
+
+- **What:** MIT app connecting ERPNext v16 Sales Invoices to Tremol TIMS fiscal devices (Kenya) via ZFPLabServer; disabled by default, Redis locks against concurrent device commands, scheduler flags stuck transactions as Uncertain for manual reconciliation; staging checklist for invoices, credit notes, cancellation and timeouts.
+- **Why it helps:** Fiscal-device compliance is a legal gate for Kenyan retail/POS; extends NexTash's localisation shelf (FBR, ZATCA, Peppol) into East Africa.
+- **Note:** MIT, created 14 Dec 2026, 0 stars — brand-new. Secure the Lab Server on a trusted network; staging-test with the actual device before enabling (synchronous on submit/cancel).
+- **GitHub:** https://github.com/pius-mn/tremol-fiscalization
+- **Install:** `bench get-app https://github.com/pius-mn/tremol-fiscalization --branch version-16` then `bench --site <site> install-app tremol_fiscalization`
+- **Source:** https://github.com/pius-mn/tremol-fiscalization
+
+### Japan Workplace (japan_workplace) — Japanese workplace practices on Frappe v16
+
+- **What:** GPL-3.0 Lifegence app: facility booking, ringi approval workflows with date-sealed printouts, circulation/surveys, bulletin board, group schedule, employee directory, whereabouts/phone memos, LINE clock-in and expense claims — on standard User/Employee/Company masters. Optional HR, Raven, japan_hr_compliance.
+- **Why it helps:** Ringi and circulation are how decisions move in Japanese companies — a ready suite lets NexTash say yes to Japan-facing rollouts.
+- **Note:** GPL-3.0, created 15 Dec 2026, 0 stars — brand-new, Japanese-first UI/docs. Requires Frappe/ERPNext v16.
+- **GitHub:** https://github.com/lifegence/japan_workplace
+- **Install:** `bench get-app https://github.com/lifegence/japan_workplace` then `bench --site <site> install-app japan_workplace`
+- **Source:** https://github.com/lifegence/japan_workplace
+
 ## 2026-12-14
 
 ### Commera (commera) — open-source storefront + merchant dashboard for ERPNext
