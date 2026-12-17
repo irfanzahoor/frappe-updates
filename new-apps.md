@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-17
+
+### Frappe Provisioning (frappe_provisioning) — configuration as code for Frappe apps
+
+- **What:** Apache-2.0 developer tool: declare site configuration in JSON manifests kept in Git, preview with `provisioning plan`, apply through Frappe's native APIs, and detect drift when a site changes by hand. Manages Custom Fields, Property Setters, documents, Single DocTypes and child tables (replace/merge/append), with dependencies between resources and per-resource policies (`default` create-if-missing, `managed` reconcile, `validate` report-and-block). Runs as an installed Frappe app via Bench or embedded as a Python library. CI on Frappe v15.130.1 and v16.65.0; current release v0.6.0.
+- **Why it helps:** NexTash keeps custom fields and settings across many client sites in fixtures, patches and memory. A plan/apply manifest makes "what will change on this site" reviewable in Git before anything is written, and hand-edits on a client site show up as drift in the next plan instead of during an upgrade.
+- **Note:** Pre-1.0 — pin `--branch v0.6.0`, review release notes before upgrading, start on a development site. Repo created 11 Dec 2026, 1 star, but substantial (docs, tests, 7 releases in week one). Install/migrate does not auto-apply manifests.
+- **GitHub:** https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning
+- **Install:** `bench get-app --branch v0.6.0 https://github.com/DEV-ASSESSORIA-TECH/frappe-provisioning` then `bench --site <site> install-app frappe_provisioning`
+- **Source:** https://discuss.frappe.io/t/introducing-frappe-provisioning-configuration-as-code-for-frappe-apps/166404
+
 ## 2026-12-15
 
 ### Shopify Integration (shopify_integration) — Shopify orders in ERPNext with exact sales tax for TaxJar
