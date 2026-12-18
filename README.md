@@ -29,6 +29,8 @@ Made by [Irfan Zahoor](https://github.com/irfanzahoor) — Full-Stack Developer 
 
 ## Updates
 
+- [2026-12-18](updates/2026-12-18.md) — No new release (ERPNext v16.64.0 / v15.129.2, Framework v16.66.0 / v15.131.0 latest); watch: CRM Note full-scan regression on both hotfix branches (issues #72153 / #72154, filed late 17 Dec) blocks the next v15 and v16 releases — released tags are unaffected, do not pull hotfix branches to production; no new apps (TaskView checked, not listed yet — pre-release).
+
 - [2026-12-17](updates/2026-12-17.md) — ERPNext v16.64.0 / v15.129.1+v15.129.2 released overnight (stock-reservation, POS, payment-reconciliation and inter-company fixes; includes the sales-invoice-item index fix for yesterday's Delivery Note full-scan regression — test on staging, then take the released tag); one new app: Frappe Provisioning (configuration as code — JSON manifests in Git, plan/apply with drift detection for Custom Fields, Property Setters, documents and child tables, Apache-2.0, pre-1.0 v0.6.0); forum: Jarvis AI teammate introduced (already known from October, not re-listed).
 
 - [2026-12-16](updates/2026-12-16.md) — Quiet morning: no new releases (ERPNext v16.63.0, Framework v16.66.0 latest), no new apps. Evening: Frappe HR v16.61.0 / v15.64.13 (HR permission hardening — employee self-edit limits, payroll/report access restrictions, PWA notification privacy, fractional earned leave); watch: Delivery Note submit full-scan regression on version-16-hotfix (issue #71990) — hold hotfix pulls until fixed.
