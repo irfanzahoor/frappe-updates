@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-23
+
+### ArabyBot (arabybot) — WhatsApp template messages from any ERPNext document, no code
+
+- **What:** MIT Frappe app (v15/v16; ERPNext, HRMS or Frappe alone) that sends Meta-approved WhatsApp templates from any document — submitted Sales Invoice with PDF link, Delivery Note shipped, Payment Entry received, due-date reminders. Rules are Desk configuration (document + moment + condition + template + `{field}` values), no code; per-message references stop double-sends, delivery/read/failure is logged, and a broken rule never blocks the document save. CI on Frappe 15/16 and ERPNext.
+- **Why it helps:** WhatsApp invoice/payment reminders are a top client ask in Pakistan; this makes it setup instead of custom code per client, custom DocTypes included. Weigh against the official `frappe/whatsapp` route (CRM v16.10.0, Helpdesk v16.4.0) per client.
+- **Note:** Brand-new — created 23 Dec 2026, 0 stars. Needs a paid ArabyBot account with Developer tools + Meta-approved templates; `{pdf_link}` is a share link anyone with the message can open until expiry, site must be internet-reachable. Test on your own number first.
+- **GitHub:** https://github.com/arabybot/frappe-arabybot
+- **Install:** `bench get-app https://github.com/arabybot/frappe-arabybot` then `bench --site <site> install-app arabybot`
+- **Source:** https://github.com/arabybot/frappe-arabybot
+
 ## 2026-12-17
 
 ### Frappe Provisioning (frappe_provisioning) — configuration as code for Frappe apps
