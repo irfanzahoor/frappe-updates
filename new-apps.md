@@ -2,6 +2,35 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-24
+
+### Workshop & Dealership ERP (workshop_dealership) — automotive workshop, service bays, parts store and vehicle dealership
+
+- **What:** MIT ERPNext v16 app by A1ITS: live workshop control board + shop-floor TV wallboard (pricing hidden), 16-point vehicle check-in/outgoing QC with PDF gate passes, WhatsApp quote-approval links, post-service CSI survey with low-score alerts and technician leaderboard, serialized parts warranty tracking, trade-in/deal jackets, built-in staff training/SOP hub. Standalone or with fleet_roadcall.
+- **Why it helps:** A ready automotive vertical demo for workshops/dealerships — job-card board, inspections and WhatsApp approvals without building from scratch.
+- **Note:** Repo created 18 Dec 2026, announced 24 Dec, 0 stars. SA defaults (SA ID, FICA/NaTIS, SARS 15% VAT) need localisation. Test on a dev site first.
+- **GitHub:** https://github.com/ravi854/workshop_dealership
+- **Install:** `bench get-app https://github.com/ravi854/workshop_dealership --branch version-16` then `bench --site <site> install-app workshop_dealership`
+- **Source:** https://discuss.frappe.io/t/automotive-workshop-dealership-erp-fleet-managed-maintenance-24-7-roadcall/166539
+
+### Fleet & 24/7 Roadcall (fleet_roadcall) — fleet maintenance, spend control and breakdown dispatch
+
+- **What:** MIT ERPNext v16 app by A1ITS: 24/7 roadcall command center (contract check, depot ETA, job-card/tow-PO dispatch), zero-login driver SOS with GPS, offline pre-trip DVIR inspections auto-raising defect tickets, managed-maintenance triggers from km/month/GPS/fuel logs, spend-control limits with VMRS benchmarks, merchant portal with e-sign, GPS tracker webhook (Teltonika/Traccar/Webfleet/Cartrack/MiX), cost-per-km and vehicle P&L.
+- **Why it helps:** Transport/logistics clients get maintenance intervals, breakdown response and cost-per-km in one demo instead of custom development.
+- **Note:** Repo created 19 Dec 2026, announced 24 Dec, 0 stars. Rand limits/VMRS are SA defaults; GPS features need compatible trackers. Test on a dev site first.
+- **GitHub:** https://github.com/ravi854/fleet_roadcall
+- **Install:** `bench get-app https://github.com/ravi854/fleet_roadcall --branch version-16` then `bench --site <site> install-app fleet_roadcall`
+- **Source:** https://discuss.frappe.io/t/automotive-workshop-dealership-erp-fleet-managed-maintenance-24-7-roadcall/166539
+
+### B2B/B2C Storefront (promo_theme) — retail + wholesale e-commerce on ERPNext Webshop
+
+- **What:** MIT ERPNext v16 app by A1ITS extending Webshop: B2C checkout plus B2B request-a-quote with tiered bulk discounts, Google Merchant Center feed, Product JSON-LD, GA4/Google Tag and Meta Pixel, captcha-protected quote/merchant APIs wired into CRM and Quotations.
+- **Why it helps:** Wholesale quote flow on a retail storefront, with the SEO/marketing plumbing clients usually find missing after go-live.
+- **Note:** Repo created 22 Nov 2026, announced 24 Dec, 0 stars. Built for South Africa (SARS VAT, Payfast/Bob Go pairing) — swap payments/courier/tax for other markets. Test on a dev site first.
+- **GitHub:** https://github.com/ravi854/promo_theme
+- **Install:** `bench get-app https://github.com/ravi854/promo_theme --branch version-16` then `bench --site <site> install-app promo_theme`
+- **Source:** https://discuss.frappe.io/t/erpnext-v16-e-commerce-b2b-b2c-storefront-payfast-gateway-sage-teal-theme/166540
+
 ## 2026-12-23
 
 ### ArabyBot (arabybot) — WhatsApp template messages from any ERPNext document, no code
