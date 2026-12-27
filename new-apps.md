@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-27
+
+### DayBox Adapter (daybox_adapter) — native desktop POS till for ERPNext v16
+
+- **What:** GPL-3.0 Frappe app created 27 Dec 2026 connecting the DayBox native desktop POS till (macOS today) to ERPNext v16: sells, takes payments and closes shifts live against the site, with sales landing as normal ERPNext Sales Invoices and POS Opening/Closing Entries. One-click demo shop in the Mac app; same demo server runs via Docker.
+- **Why it helps:** Retail clients who find the browser POS heavy on counter hardware get a native till that still posts standard ERPNext documents — no parallel sales ledger to reconcile, and the demo makes it easy to show before committing.
+- **Note:** Brand-new, 0 stars. Till is macOS-only today and a separate signed/notarised download from the repo Releases; Frappe Cloud custom apps need a private bench. Test with the demo/dev site first.
+- **GitHub:** https://github.com/tridz-dev/daybox_adapter
+- **Install:** `bench get-app https://github.com/tridz-dev/daybox_adapter` then `bench --site <site> install-app daybox_adapter`, `bench --site <site> migrate`, `bench restart`
+- **Source:** https://github.com/tridz-dev/daybox_adapter
+
 ## 2026-12-24
 
 ### Workshop & Dealership ERP (workshop_dealership) — automotive workshop, service bays, parts store and vehicle dealership
