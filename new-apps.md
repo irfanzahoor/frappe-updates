@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-28
+
+### Frappe Watchtower (watchtower) — live intrusion alerts, daily security score and secret-rotation tracking
+
+- **What:** Free MIT-licensed app by Yasir Shaikh, announced on the Frappe Forum 28 Dec 2026 (repo created 27 Dec, v0.1.0). Runs inside a Frappe v16 site (Frappe Cloud or self-hosted): live alerts in the desk and by email/Slack/Telegram for new admins/privileged roles, new API keys, Server/Client Scripts, 2FA turned off, weakened settings, webhooks/OAuth/LDAP changes, bulk deletions, risky public files, password guessing/spraying, new-IP admin logins and impersonation. Two or more different risky changes within 60 minutes raise one Critical "possible attack in progress" alert. Daily 17-check security score with fix links, dashboard at `/watchtower`, stored-secrets rotation tracking via salted fingerprints (values never stored/shown/sent), and a Frappe Cloud "Report to Frappe" ticket drafter.
+- **Why it helps:** Built directly after the 23 Dec 2026 Frappe Cloud incident — turns Frappe's after-the-fact Activity Log checks into alerts within minutes, and proves when each stored secret was last rotated. A natural monitoring layer for a NexTash security-hardening offer on v16 client sites.
+- **Note:** Brand-new v0.1.0, single author, not made/endorsed by Frappe Technologies. Frappe Framework v16 only (Python 3.14+, Node 24+); v15 sites cannot use it as released. It decrypts stored Password fields to fingerprint them — review the source, test on a staging/test site first, pin the `v0.1.0` tag. Not a replacement for Frappe's rotation checklist.
+- **GitHub:** https://github.com/skyasir/watchtower
+- **Install:** `bench get-app https://github.com/skyasir/watchtower --branch v0.1.0` then `bench --site <site> install-app watchtower`
+- **Source:** https://discuss.frappe.io/t/frappe-watchtower-know-about-an-attack-on-your-site-in-minutes-not-hours/166581
+
 ## 2026-12-27
 
 ### DayBox Adapter (daybox_adapter) — native desktop POS till for ERPNext v16
