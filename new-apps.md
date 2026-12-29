@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-29
+
+### ProcureAwesome (procureawesome) — one fast purchasing screen for ERPNext v16, Pakistan retail tax columns
+
+- **What:** GPL-3.0 Vue.js app announced on the Frappe Forum 28 Dec 2026 (repo created 28 Dec, branch `version-16`, tested on ERPNext 16.64): Purchase Order, Purchase Receipt and Purchase Invoice on one keyboard-driven screen over normal ERPNext documents. Barcode/Enter entry, Procurement Profile (users/companies/warehouses/item groups), Order → Receipt → Invoice or Order → Invoice with Update Stock, per-row trade discount/GST/advance tax/special discount, last purchase + vendor rates, stock and gross profit while entering, optional sale/MRP price-list update on submit, optional order-discount/GST/advance-tax account posting per company, switchable print formats.
+- **Why it helps:** Tax columns follow retail practice in Pakistan — the long supplier bills super stores and trading clients enter daily, without the standard forms' click load. A ready buying-side demo to match POS Awesome on the selling side for NexTash retail/trading implementations.
+- **Note:** Early release, brand-new repo (4 commits, 0 stars), not affiliated with POS Awesome. No purchase returns, batch/serial entry, rejected quantity or landed costs yet; does not use core item discount/Pricing Rule/Item Tax Template. Back up, test site first.
+- **GitHub:** https://github.com/ggraza/procureawesome
+- **Install:** `bench get-app https://github.com/ggraza/procureawesome --branch version-16` then `bench --site <site> install-app procureawesome`, `bench build --app procureawesome`, `bench restart`
+- **Source:** https://discuss.frappe.io/t/introducing-procure-awesome-a-fast-purchasing-screen-for-erpnext-v16/166591
+
 ## 2026-12-28
 
 ### Frappe Watchtower (watchtower) — live intrusion alerts, daily security score and secret-rotation tracking
