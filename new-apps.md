@@ -22,6 +22,25 @@ Every new app found during daily research, in one place. Only apps that can actu
 - **Install:** `bench get-app https://github.com/yashkarpe27/punchcore --branch version-16` then `bench --site <site> install-app punchcore`, `bench --site <site> migrate`, `bench --site <site> clear-cache`
 - **Source:** https://github.com/yashkarpe27/punchcore
 
+
+### Raven Desktop — native Mac/Windows chat client for Raven workspaces
+
+- **What:** MIT Electron app (v0.8.0, repo created 30 Dec 2026) for Raven, Frappe's team chat: sign in to any Raven workspace by its address. Channels, DMs, threads, live updates, mentions, reactions, polls, files/images, voice notes, ERP document cards, desktop notifications with Do Not Disturb, search, saved/pinned/scheduled messages, private local notes, offline recent chats, 17 themes. Networking runs in the main process; the session cookie never reaches the UI and only a fixed list of Frappe/Raven methods can be called.
+- **Why it helps:** Raven inside Desk only gets checked when Desk is open — a desktop client with notifications makes it usable as a team's main chat, the missing piece when pitching Raven instead of WhatsApp groups for internal coordination.
+- **Note:** Brand-new, single author. Installers are not code-signed yet and come via Google Drive, not GitHub Releases — build from source or trial on a test site; never type production passwords into an unsigned third-party build. Some features need extra server DocTypes. Desktop client, not a bench app; the site only needs Raven.
+- **GitHub:** https://github.com/syedhaseeb16/raven-desktop
+- **Install:** No bench install — Mac/Windows download from the repo README, or `git clone https://github.com/syedhaseeb16/raven-desktop.git` and build with Node 22+
+- **Source:** https://github.com/syedhaseeb16/raven-desktop
+
+### foss_price_tags — markup repricing on goods receipt + price tags/barcode labels for ERPNext v16
+
+- **What:** AGPL-3.0 Frappe/ERPNext v16 app (repo created 30 Dec 2026). Markup % per Item Group; on Purchase Receipt submit (or Purchase Invoice with Update Stock) the default price list selling price becomes valuation cost x (1 + markup). Price lists declare prices with/without VAT and tags follow that tax rule; where a sale could charge different tax, printing is refused and items are named. Price Tag 65x37 (21/A4) and Label 58x40 roll labels with EAN-13/Code 128 barcodes.
+- **Why it helps:** Retail/trading clients reprice by hand after every purchase and margin leaks when shelf prices lag cost. Markup-on-receipt plus ready tags is the counter workflow they ask for, and it pairs with a POS demo.
+- **Note:** Brand-new, 0 stars. Prices move down as well as up, last row wins, cancelling a receipt does not restore the old price. Customer prices/Pricing Rule discounts are not on the tag. Barcode PDFs need Chromium on the server. Staging first.
+- **GitHub:** https://github.com/tasmail/foss_price_tags
+- **Install:** `bench get-app https://github.com/tasmail/foss_price_tags` then `bench --site <site> install-app foss_price_tags`
+- **Source:** https://github.com/tasmail/foss_price_tags
+
 ## 2026-12-29
 
 ### ProcureAwesome (procureawesome) — one fast purchasing screen for ERPNext v16, Pakistan retail tax columns
