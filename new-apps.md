@@ -2,6 +2,26 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-30
+
+### Deal Room (deal_room) — share an ERPNext Quotation as a private sales-room page instead of a PDF
+
+- **What:** MIT app for Frappe 16 + ERPNext 16 (CRM not required), early release, repo created 29 Dec 2026. Create a room from a submitted Quotation; the customer gets a personal, passwordless, expiring/revocable link (only a hash stored) instead of a PDF. Amounts come from ERPNext, never recalculated; one link survives revisions (published by the seller); documents/videos beside the quotation; questions, change requests and acceptance tied to the exact version; seller-side visit tracking (first/return visit, device, estimated section time, opened documents). Customer page in English/Turkish, phone-friendly.
+- **Why it helps:** Quotation follow-up with a signal — know when the client opened the quote and what they read, with acceptance attached to the right version. Pairs with a quotation-agent workflow: draft, approve, then track the response.
+- **Note:** Early release, 0 stars. Acceptance is a recorded declaration, not a qualified e-signature, and does not create a Sales Order; replies are not emailed; visible time is an estimate. HTTPS required; keep link tokens out of Nginx access logs; choose tracking/privacy mode (Notice Only default, Ask First, Off) to fit local law.
+- **GitHub:** https://github.com/logedosoft/deal-room
+- **Install:** `bench get-app https://github.com/logedosoft/deal-room --branch version-16` then `bench --site <site> install-app deal_room`, `bench build --app deal_room`, restart bench
+- **Source:** https://github.com/logedosoft/deal-room
+
+### PunchCore (punchcore) — biometric attendance, exception approval and overtime payroll for Frappe HR v16
+
+- **What:** MIT app for Frappe/ERPNext/Frappe HR v16, repo created 29 Dec 2026. Token-authenticated punch API queues biometric check-ins (Redis/RQ) into idempotent Employee Checkins, isolating bad records in Error Log. Daily exception job flags missing punch-out, weekday overtime (1.5x) and holiday overtime (2.0x) against Shift/Holiday List assignments as draft Attendance Exceptions; HR approval writes verified OUT punches back. Salary Slip hooks inject approved overtime (`base / 240`), lock paid exceptions on submit, unlock on cancel. Analytics report + 4 integration tests; core HRMS untouched.
+- **Why it helps:** The standard biometric-attendance chain for manufacturing/trading clients — duplicate/missed punches, auditable HR corrections, overtime into payroll without spreadsheets — as a ready demo instead of per-site custom code.
+- **Note:** Brand-new, 0 stars, single author. Overtime multipliers and the /240 divisor are built in — confirm against client policy/law. Needs Attendance Device IDs, Shift Type + Holiday List, `Overtime Pay` Salary Component and submitted Salary Structure/Assignment set up first. Test on staging with real punch samples.
+- **GitHub:** https://github.com/yashkarpe27/punchcore
+- **Install:** `bench get-app https://github.com/yashkarpe27/punchcore --branch version-16` then `bench --site <site> install-app punchcore`, `bench --site <site> migrate`, `bench --site <site> clear-cache`
+- **Source:** https://github.com/yashkarpe27/punchcore
+
 ## 2026-12-29
 
 ### ProcureAwesome (procureawesome) — one fast purchasing screen for ERPNext v16, Pakistan retail tax columns
