@@ -2,6 +2,17 @@
 
 Every new app found during daily research, in one place. Only apps that can actually help an ERPNext user or developer are listed here — with what it does, why it helps, **and the GitHub link + install command, so you don’t waste time finding it**.
 
+## 2026-12-31
+
+### Automatio Web Research (automatio_web_research) — AI web research on ERPNext records, answer as a comment
+
+- **What:** MIT app for Frappe Framework 15 and 16 (repo created 30 Dec 2026). Open a customer, supplier, lead, opportunity, prospect or contact, press **Ask Automatio**, ask a plain-words question; an AI agent researches it on the web and the sourced answer is added to the record as a comment, with a bell notification. **Automatio Task** lists questions/answers/usage; answers arrive via the site scheduler; a repeated start does not pay twice.
+- **Why it helps:** Sales/procurement research stays on the ERPNext record with sources, instead of browser tabs and pasted notes — a small, demoable AI add-on for sales teams and CRM lead/deal work.
+- **Note:** Brand-new, 0 stars. Needs an automatio.ai account/API key (1,000 free credits to start, paid plans from $18/month per README; every question uses credits). Record details (names, job title, website, industry, place) are sent only if ticked, with exact text shown first; email/phone/notes never sent. Scope and cap the key, limit who can create an Automatio Task, staging first.
+- **GitHub:** https://github.com/automatio-co/automatio_web_research
+- **Install:** `bench get-app https://github.com/automatio-co/automatio_web_research` then `bench --site <site> install-app automatio_web_research` (API key in **Automatio Settings**; scheduler enabled)
+- **Source:** https://github.com/automatio-co/automatio_web_research
+
 ## 2026-12-30
 
 ### Deal Room (deal_room) — share an ERPNext Quotation as a private sales-room page instead of a PDF
